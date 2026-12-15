@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>더보이즈 응원법 모음(261214ver.)</title>
-    <!-- Tailwind CSS 로드 -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Pretendard -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -17,80 +15,40 @@
                 extend: {
                     fontFamily: {
                         sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        tbz: {
-                            red: '#E11D48',
-                            navy: '#0F172A',
-                            gold: '#D97706'
-                        }
                     }
                 }
             }
         }
     </script>
     <style>
-        /* 커스텀 스크롤바 및 부드러운 애니메이션 */
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: 'Noto Sans KR', 'Inter', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        /* 아코디언 부드러운 열림/닫힘 효과 */
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans KR', 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
         .accordion-content {
             display: grid;
             grid-template-rows: 0fr;
             transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .accordion-item.open .accordion-content {
-            grid-template-rows: 1fr;
-        }
-        .accordion-inner {
-            overflow: hidden;
-        }
-        /* 응원법 구호 하이라이트 스타일 */
+        .accordion-item.open .accordion-content { grid-template-rows: 1fr; }
+        .accordion-inner { overflow: hidden; }
         .chant-cue {
-            color: #E11D48;
+            color: #2563EB;
             font-weight: 800;
-            background-color: rgba(225, 29, 72, 0.09);
-            padding: 1px 5px;
-            border-radius: 6px;
-            display: inline;
-        }
-        .dark .chant-cue {
-            color: #FB7185;
-            background-color: rgba(251, 113, 133, 0.16);
-        }
-        /* 함성/특수 구호 강조 */
-        .chant-shout {
-            color: #1D4ED8;
-            font-weight: 800;
-            background-color: rgba(29, 78, 216, 0.09);
+            background-color: rgba(37, 99, 235, 0.1);
             padding: 1px 6px;
             border-radius: 6px;
-            display: inline;
         }
-        .dark .chant-shout {
+        .dark .chant-cue {
             color: #60A5FA;
             background-color: rgba(96, 165, 250, 0.16);
         }
-        /* 앨범 커버 호버 입체 효과 */
-        .album-card {
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .album-card:hover {
-            transform: translateY(-4px);
-        }
+        .album-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .album-card:hover { transform: translateY(-4px); }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-    <!-- 상단 헤더 -->
     <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <!-- 타이틀 영역 (클릭 시 홈으로 이동) -->
             <div class="flex items-center justify-between">
                 <button onclick="goHome()" class="text-left group focus:outline-none">
                     <div class="flex items-center gap-2">
@@ -100,14 +58,12 @@
                         </h1>
                     </div>
                 </button>
-                <!-- 모바일 다크모드 토글 버튼 -->
                 <button id="themeToggleMobile" onclick="toggleDarkMode()" aria-label="테마 변경" class="sm:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
                     <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                     <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
                 </button>
             </div>
 
-            <!-- 검색바 & 다크모드 토글 -->
             <div class="flex items-center gap-2 w-full sm:w-auto">
                 <div class="relative flex-1 sm:w-64 md:w-72">
                     <input 
@@ -130,10 +86,7 @@
         </div>
     </header>
 
-    <!-- 메인 컨텐츠 영역 -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        
-        <!-- 1. 앨범 목록 뷰 (홈 화면) -->
         <section id="albumGridView">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
                 <div>
@@ -148,20 +101,338 @@
                 </div>
             </div>
 
-            <!-- 검색 결과 없음 안내 -->
             <div id="noSearchResults" class="hidden py-16 text-center">
                 <p class="text-lg font-bold text-slate-600 dark:text-slate-300 mb-2">검색 결과가 없습니다.</p>
                 <p class="text-sm text-slate-400">다른 앨범명이나 곡 제목으로 검색해 보세요.</p>
             </div>
 
-            <!-- 앨범 커버 그리드 -->
-            <div id="albumsContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
-                <!-- JavaScript로 앨범 카드 렌더링 -->
-            </div>
+            <div id="albumsContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6"></div>
         </section>
 
-        <!-- 2. 앨범 상세 및 곡 아코디언 뷰 -->
         <section id="albumDetailView" class="hidden">
-            <!-- 상단 네비게이션 바 -->
             <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                <button onclick="goHome()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-8
+                <button onclick="goHome()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    앨범 목록으로 돌아가기
+                </button>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="expandAllSongs()" class="px-3 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+                        전체 펼치기
+                    </button>
+                    <button onclick="collapseAllSongs()" class="px-3 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+                        전체 접기
+                    </button>
+                </div>
+            </div>
+
+            <div id="selectedAlbumHeader" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm mb-6 flex flex-col sm:flex-row items-center sm:items-start gap-5"></div>
+
+            <div class="mb-3 flex items-center justify-between px-1">
+                <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">응원법 수록곡 목록 <span class="text-xs font-normal text-slate-500 dark:text-slate-400 ml-1">(곡 제목을 누르면 응원법이 펼쳐집니다)</span></h3>
+                <div class="flex items-center gap-2 text-xs">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                    <span class="text-slate-500 dark:text-slate-400">응원법 구호</span>
+                </div>
+            </div>
+
+            <div id="tracklistContainer" class="space-y-3"></div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p class="font-semibold text-slate-700 dark:text-slate-300 mb-1">더보이즈 응원법 모음(261214ver.)</p>
+            <p>THE BOYZ Official Fanchant Guide · THE B (더비)</p>
+        </div>
+    </footer>
+
+    <script>
+        // 각 곡의 `fanchant`에 PDF에서 파란색으로 표시된 응원법 구호만 입력하세요.
+        const ALBUMS_DATA = [
+            { id: "the-first", title: "THE FIRST", subtitle: "1st Mini Album", releaseDate: "2017.12.06", coverImage: "./images/the first.jfif", gradient: "from-slate-900 via-rose-900 to-slate-800", accentColor: "text-rose-300", tracks: [{ title: "소년 (Boy)", fanchant: `(함성)
+(더!보!이!즈!)
+Let me 네게
+(단 하나의 소년들)
+(더보이즈 소~년)
+boy boy boy` }] },
+            { id: "the-start", title: "THE START", subtitle: "2nd Mini Album", releaseDate: "2018.04.03", coverImage: "./images/the start.jpg", gradient: "from-sky-600 via-blue-700 to-indigo-900", accentColor: "text-sky-200", tracks: [{ title: "Giddy Up", fanchant: `Down Down Down
+            Wow Wow Wow Wow
+            (더)
+            (보)
+            (이)
+            (즈)
+            (young and free)
+            좋아
+            Giddy Giddy Up
+            (Run)
+            (더!보!이!즈!)
+            checl it
+            take it
+            make it}, { title: "TEXT ME BACK", fanchant: "" }, { title: "Just U", fanchant: "" }] },
+            { id: "keeper", title: "지킬게 (KeePer)", subtitle: "Special Single", releaseDate: "2018.07.12", coverImage: "./images/keeper.jfif", gradient: "from-emerald-500 via-teal-600 to-cyan-800", accentColor: "text-emerald-200", tracks: [{ title: "지킬게 (KeePer)", fanchant: "" }] },
+            { id: "the-sphere", title: "THE SPHERE", subtitle: "1st Single Album", releaseDate: "2018.09.05", coverImage: "./images/the sphere.jfif", gradient: "from-amber-500 via-orange-600 to-red-800", accentColor: "text-amber-200", tracks: [{ title: "Right Here", fanchant: "" }, { title: "L.O.U", fanchant: "" }] },
+            { id: "the-only", title: "THE ONLY", subtitle: "3rd Mini Album", releaseDate: "2018.11.29", coverImage: "./images/no air.jfif", gradient: "from-indigo-900 via-blue-900 to-slate-900", accentColor: "text-blue-300", tracks: [{ title: "No Air", fanchant: "" }] },
+            { id: "bloom-bloom", title: "BLOOM BLOOM", subtitle: "2nd Single Album", releaseDate: "2019.04.29", coverImage: "./images/bloom bloom.jfif", gradient: "from-pink-400 via-rose-500 to-pink-700", accentColor: "text-pink-100", tracks: [{ title: "Bloom Bloom", fanchant: "" }] },
+            { id: "dreamlike", title: "DREAMLIKE", subtitle: "4th Mini Album", releaseDate: "2019.08.19", coverImage: "./images/d.d.d.jfif", gradient: "from-violet-500 via-purple-600 to-indigo-800", accentColor: "text-purple-200", tracks: [{ title: "D.D.D", fanchant: "" }] },
+            { id: "white", title: "화이트 (White)", subtitle: "Special Single", releaseDate: "2019.12.06", coverImage: "./images/white.jfif", gradient: "from-slate-400 via-sky-500 to-blue-700", accentColor: "text-white", tracks: [{ title: "화이트 (White)", fanchant: "" }] },
+            { id: "reveal", title: "REVEAL", subtitle: "1st Full Album", releaseDate: "2020.02.10", coverImage: "./images/reveal.jfif", gradient: "from-zinc-900 via-red-900 to-black", accentColor: "text-red-400", tracks: [{ title: "REVEAL", fanchant: "" }] },
+            { id: "chase", title: "CHASE", subtitle: "5th Mini Album", releaseDate: "2020.09.21", coverImage: "./images/the stealer.png", gradient: "from-rose-700 via-red-800 to-slate-950", accentColor: "text-rose-200", tracks: [{ title: "The Stealer", fanchant: "" }] },
+            { id: "christmassy", title: "Christmassy!", subtitle: "Special Single", releaseDate: "2020.12.07", coverImage: "./images/christmassy!.jfif", gradient: "from-red-600 via-emerald-700 to-green-900", accentColor: "text-amber-200", tracks: [{ title: "Christmassy!", fanchant: "" }] },
+            { id: "thrill-ing", title: "THRILL-ING", subtitle: "6th Mini Album", releaseDate: "2021.08.09", coverImage: "./images/thrill ride.jfif", gradient: "from-cyan-400 via-blue-500 to-indigo-700", accentColor: "text-yellow-200", tracks: [{ title: "THRILL RIDE", fanchant: "" }] },
+            { id: "maverick", title: "MAVERICK", subtitle: "3rd Single Album", releaseDate: "2021.11.01", coverImage: "./images/maverick.jpg", gradient: "from-neutral-900 via-stone-800 to-red-950", accentColor: "text-red-400", tracks: [{ title: "MAVERICK", fanchant: "" }] },
+            { id: "be-aware", title: "BE AWARE", subtitle: "7th Mini Album", releaseDate: "2022.08.16", coverImage: "./images/whisper.jfif", gradient: "from-fuchsia-700 via-purple-800 to-slate-900", accentColor: "text-fuchsia-200", tracks: [{ title: "WHISPER", fanchant: "" }] },
+            { id: "be-awake", title: "BE AWAKE", subtitle: "8th Mini Album", releaseDate: "2023.02.20", coverImage: "./images/roar.jfif", gradient: "from-slate-950 via-zinc-900 to-amber-950", accentColor: "text-amber-300", tracks: [{ title: "ROAR", fanchant: "" }, { title: "Awake", fanchant: "" }] },
+            { id: "phantasy-pt1", title: "PHANTASY Pt.1 Christmas In August", subtitle: "2nd Full Album Pt.1", releaseDate: "2023.08.07", coverImage: "./images/lip gloss.jfif", gradient: "from-rose-500 via-pink-500 to-amber-500", accentColor: "text-white", tracks: [{ title: "LIP GLOSS", fanchant: "" }, { title: "Passion Fruit", fanchant: "" }] },
+            { id: "phantasy-pt2", title: "PHANTASY Pt.2 Sixth Sense", subtitle: "2nd Full Album Pt.2", releaseDate: "2023.11.20", coverImage: "./images/watch it.jfif", gradient: "from-slate-900 via-red-950 to-zinc-900", accentColor: "text-rose-400", tracks: [{ title: "WATCH IT", fanchant: "" }, { title: "Honey", fanchant: "" }] },
+            { id: "phantasy-pt3", title: "PHANTASY Pt.3 Love Letter", subtitle: "2nd Full Album Pt.3", releaseDate: "2024.03.18", coverImage: "./images/nectar.jfif", gradient: "from-sky-400 via-blue-600 to-indigo-800", accentColor: "text-sky-100", tracks: [{ title: "Nectar", fanchant: "" }] },
+            { id: "trigger", title: "導火線 (TRIGGER)", subtitle: "9th Mini Album", releaseDate: "2024.10.28", coverImage: "./images/trigger.jpg", gradient: "from-orange-600 via-red-700 to-zinc-950", accentColor: "text-orange-200", tracks: [{ title: "TRIGGER (導火線)", fanchant: "" }] },
+            { id: "unexpected", title: "Unexpected", subtitle: "3rd Full Album", releaseDate: "2025.03.17", coverImage: "./images/vvv.jfif", gradient: "from-blue-700 via-indigo-800 to-slate-950", accentColor: "text-blue-200", tracks: [{ title: "VVV", fanchant: "" }, { title: "Rock and Roll", fanchant: "" }] },
+            { id: "a-effect", title: "a;effect", subtitle: "10th Mini Album", releaseDate: "2025.07.28", coverImage: "./images/stylish.jfif", gradient: "from-teal-500 via-emerald-600 to-slate-900", accentColor: "text-teal-200", tracks: [{ title: "Stylish", fanchant: "" }, { title: "AURA", fanchant: "" }] },
+            { id: "tiger", title: "Tiger", subtitle: "Special / Unit Release", releaseDate: "2025.08.11", coverImage: "./images/tiger.jfif", gradient: "from-amber-600 via-orange-700 to-stone-950", accentColor: "text-amber-200", tracks: [{ title: "Tiger", fanchant: "" }] }
+        ];
+
+        let isAscending = true;
+        let currentSearchQuery = "";
+        let currentAlbumId = null;
+
+        window.onload = function () {
+            initTheme();
+            renderAlbumGrid();
+        };
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('tbz-theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('tbz-theme', isDark ? 'dark' : 'light');
+        }
+
+        function toggleSortOrder() {
+            isAscending = !isAscending;
+            document.getElementById('sortBtn').textContent = isAscending ? '발매순 ↑' : '최신순 ↓';
+            renderAlbumGrid();
+        }
+
+        function handleSearch(value) {
+            currentSearchQuery = value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            clearBtn.classList.toggle('hidden', currentSearchQuery.length === 0);
+            if (currentAlbumId !== null && currentSearchQuery.length > 0) goHome(false);
+            renderAlbumGrid();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            handleSearch('');
+            input.focus();
+        }
+
+        function getCoverHTML(album, isLarge = false) {
+            if (album.coverImage && album.coverImage.trim() !== "") {
+                return `<img src="${album.coverImage}" alt="${album.title}" class="w-full h-full object-cover" onerror="this.onerror=null; this.parentElement.innerHTML=getFallbackCoverHTML('${album.id}', ${isLarge});">`;
+            }
+            return getFallbackCoverHTML(album.id, isLarge);
+        }
+
+        function getFallbackCoverHTML(albumId, isLarge = false) {
+            const album = ALBUMS_DATA.find(a => a.id === albumId);
+            if (!album) return '';
+            const titleSize = isLarge ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg';
+            const subSize = isLarge ? 'text-xs' : 'text-[10px] sm:text-xs';
+            return `
+                <div class="w-full h-full bg-gradient-to-br ${album.gradient} p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden select-none">
+                    <div class="relative z-10 flex items-center justify-between">
+                        <span class="${subSize} font-bold tracking-widest uppercase ${album.accentColor} opacity-90">THE BOYZ</span>
+                        <span class="text-[10px] font-medium text-white/70 bg-black/25 px-2 py-0.5 rounded-full">${album.releaseDate.slice(0, 4)}</span>
+                    </div>
+                    <div class="relative z-10 my-auto py-2">
+                        <p class="${subSize} font-medium text-white/75 mb-1">${album.subtitle}</p>
+                        <h4 class="${titleSize} font-black text-white leading-tight tracking-tight break-words">${album.title}</h4>
+                    </div>
+                    <div class="relative z-10 flex items-center justify-between border-t border-white/15 pt-2">
+                        <span class="text-[10px] text-white/70 font-medium">${album.releaseDate}</span>
+                        <span class="text-[10px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-md">${album.tracks.length}곡</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAlbumGrid() {
+            const container = document.getElementById('albumsContainer');
+            const noResults = document.getElementById('noSearchResults');
+            const countBadge = document.getElementById('albumCountBadge');
+
+            let list = [...ALBUMS_DATA];
+            if (!isAscending) list.reverse();
+
+            if (currentSearchQuery) {
+                list = list.filter(album =>
+                    album.title.toLowerCase().includes(currentSearchQuery) ||
+                    album.subtitle.toLowerCase().includes(currentSearchQuery) ||
+                    album.tracks.some(t => t.title.toLowerCase().includes(currentSearchQuery))
+                );
+            }
+
+            const totalTracks = list.reduce((sum, a) => sum + a.tracks.length, 0);
+            countBadge.textContent = `총 ${list.length}개 앨범 · ${totalTracks}곡`;
+
+            if (list.length === 0) {
+                container.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            container.innerHTML = list.map(album => `
+                <button onclick="openAlbum('${album.id}')" class="album-card group text-left bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-rose-400 dark:hover:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500 flex flex-col">
+                    <div class="w-full aspect-square relative overflow-hidden bg-slate-200 dark:bg-slate-800">
+                        ${getCoverHTML(album, false)}
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs font-extrabold px-3 py-1.5 rounded-full shadow-md">응원법 보기 →</span>
+                        </div>
+                    </div>
+                    <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between w-full">
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 mb-0.5">${album.subtitle}</p>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition line-clamp-1">${album.title}</h3>
+                        </div>
+                        <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-1">
+                            <span class="text-xs text-slate-500 dark:text-slate-400 truncate">${album.tracks.map(t => t.title).join(', ')}</span>
+                        </div>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function openAlbum(albumId) {
+            const album = ALBUMS_DATA.find(a => a.id === albumId);
+            if (!album) return;
+            currentAlbumId = albumId;
+
+            document.getElementById('albumGridView').classList.add('hidden');
+            document.getElementById('albumDetailView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.getElementById('selectedAlbumHeader').innerHTML = `
+                <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden shadow-md flex-shrink-0 border border-slate-200 dark:border-slate-700">
+                    ${getCoverHTML(album, true)}
+                </div>
+                <div class="flex-1 text-center sm:text-left flex flex-col justify-center">
+                    <div class="inline-flex items-center justify-center sm:justify-start gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300">${album.subtitle}</span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">발매일: ${album.releaseDate}</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight mb-2">${album.title}</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">응원법 수록곡 <strong class="text-rose-600 dark:text-rose-400">${album.tracks.length}곡</strong>이 포함되어 있습니다.</p>
+                    <div class="flex flex-wrap justify-center sm:justify-start gap-1.5">
+                        ${album.tracks.map((t, idx) => `
+                            <button onclick="openAndScrollToTrack(${idx})" class="text-xs font-semibold px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-slate-700 dark:text-slate-200 hover:text-rose-700 dark:hover:text-rose-300 transition">
+                                #${idx + 1} ${t.title}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('tracklistContainer').innerHTML = album.tracks.map((track, idx) => {
+                const isInitiallyOpen = album.tracks.length === 1 || (currentSearchQuery && track.title.toLowerCase().includes(currentSearchQuery));
+                const hasFanchant = track.fanchant && track.fanchant.trim() !== "";
+
+                return `
+                    <div id="track-item-${idx}" class="accordion-item ${isInitiallyOpen ? 'open' : ''} bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+                        <button type="button" onclick="toggleTrackAccordion(${idx})" aria-expanded="${isInitiallyOpen}" class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition focus:outline-none">
+                            <div class="flex items-center gap-3 sm:gap-4">
+                                <span class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-extrabold text-sm flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                                <div>
+                                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${track.title}</h4>
+                                    <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">제목을 눌러 응원법 펼치기 / 접기</p>
+                                </div>
+                            </div>
+                            <span class="accordion-icon w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 transition-transform duration-300 ${isInitiallyOpen ? 'rotate-180 bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400' : ''}">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </button>
+
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <div class="px-5 pb-6 pt-4 sm:px-8 sm:pb-8 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-950/40">
+                                    ${hasFanchant ? `
+                                        <div class="text-sm sm:text-base leading-relaxed sm:leading-loose text-slate-800 dark:text-slate-200 whitespace-pre-line font-medium">
+                                            ${formatFanchant(track.fanchant)}
+                                        </div>
+                                    ` : `
+                                        <div class="py-8 px-4 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60">
+                                            <p class="text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">${track.title} 응원법 구호가 아직 입력되지 않았습니다.</p>
+                                            <p class="text-xs text-slate-400 dark:text-slate-500">코드 내 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">fanchant</code> 항목에 파란색 응원법 텍스트를 넣어주세요.</p>
+                                        </div>
+                                    `}
+                                    <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-800 flex justify-center">
+                                        <button onclick="toggleTrackAccordion(${idx})" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+                                            응원법 접기
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function formatFanchant(rawText) {
+            const escaped = rawText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            return escaped.replace(/\(([^)]+)\)/g, (_, inner) => `<span class="chant-cue">(${inner})</span>`);
+        }
+
+        function toggleTrackAccordion(idx) {
+            const item = document.getElementById(`track-item-${idx}`);
+            if (!item) return;
+            const isOpen = item.classList.toggle('open');
+            const btn = item.querySelector('button[aria-expanded]');
+            const icon = item.querySelector('.accordion-icon');
+            if (btn) btn.setAttribute('aria-expanded', isOpen);
+            if (icon) {
+                icon.classList.toggle('rotate-180', isOpen);
+                icon.classList.toggle('bg-rose-100', isOpen);
+                icon.classList.toggle('dark:bg-rose-900/40', isOpen);
+                icon.classList.toggle('text-rose-600', isOpen);
+                icon.classList.toggle('dark:text-rose-400', isOpen);
+            }
+        }
+
+        function openAndScrollToTrack(idx) {
+            const item = document.getElementById(`track-item-${idx}`);
+            if (!item) return;
+            if (!item.classList.contains('open')) toggleTrackAccordion(idx);
+            item.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function expandAllSongs() {
+            document.querySelectorAll('#tracklistContainer .accordion-item').forEach((item, idx) => {
+                if (!item.classList.contains('open')) toggleTrackAccordion(idx);
+            });
+        }
+
+        function collapseAllSongs() {
+            document.querySelectorAll('#tracklistContainer .accordion-item').forEach((item, idx) => {
+                if (item.classList.contains('open')) toggleTrackAccordion(idx);
+            });
+        }
+
+        function goHome(shouldScroll = true) {
+            currentAlbumId = null;
+            document.getElementById('albumDetailView').classList.add('hidden');
+            document.getElementById('albumGridView').classList.remove('hidden');
+            if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
