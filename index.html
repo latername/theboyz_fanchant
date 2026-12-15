@@ -1,0 +1,3357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>더보이즈 응원법 모음(261214ver.)</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Pretendard -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        tbz: {
+                            red: '#E11D48',
+                            navy: '#0F172A',
+                            gold: '#D97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 커스텀 스크롤바 및 부드러운 애니메이션 */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* 아코디언 부드러운 열림/닫힘 효과 */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        /* 응원법 구호 하이라이트 스타일 */
+        .chant-cue {
+            color: #E11D48;
+            font-weight: 800;
+            background-color: rgba(225, 29, 72, 0.09);
+            padding: 1px 5px;
+            border-radius: 6px;
+            display: inline;
+        }
+        .dark .chant-cue {
+            color: #FB7185;
+            background-color: rgba(251, 113, 133, 0.16);
+        }
+        /* 함성/특수 구호 강조 */
+        .chant-shout {
+            color: #1D4ED8;
+            font-weight: 800;
+            background-color: rgba(29, 78, 216, 0.09);
+            padding: 1px 6px;
+            border-radius: 6px;
+            display: inline;
+        }
+        .dark .chant-shout {
+            color: #60A5FA;
+            background-color: rgba(96, 165, 250, 0.16);
+        }
+        /* 앨범 커버 호버 입체 효과 */
+        .album-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .album-card:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- 상단 헤더 -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <!-- 타이틀 영역 (클릭 시 홈으로 이동) -->
+            <div class="flex items-center justify-between">
+                <button onclick="goHome()" class="text-left group focus:outline-none">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-rose-600 text-white font-black text-sm shadow-sm group-hover:bg-rose-500 transition">TBZ</span>
+                        <h1 class="text-lg sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition">
+                            더보이즈 응원법 모음(261214ver.)
+                        </h1>
+                    </div>
+                </button>
+                <!-- 모바일 다크모드 토글 버튼 -->
+                <button id="themeToggleMobile" onclick="toggleDarkMode()" aria-label="테마 변경" class="sm:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+
+            <!-- 검색바 & 다크모드 토글 -->
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+                <div class="relative flex-1 sm:w-64 md:w-72">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="앨범명 또는 곡 제목 검색..." 
+                        oninput="handleSearch(this.value)"
+                        class="w-full pl-9 pr-8 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-rose-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition"
+                    >
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <button onclick="toggleDarkMode()" aria-label="테마 변경" class="hidden sm:inline-flex p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        
+        <!-- 1. 앨범 목록 뷰 (홈 화면) -->
+        <section id="albumGridView">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                <div>
+                    <p class="text-xs sm:text-sm font-semibold text-rose-600 dark:text-rose-400 uppercase tracking-wider mb-1">THE BOYZ DISCOGRAPHY & FANCHANTS</p>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100">앨범을 선택해 수록곡 응원법을 확인하세요</h2>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <span id="albumCountBadge" class="px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 font-medium">총 22개 앨범 · 30곡</span>
+                    <button onclick="toggleSortOrder()" id="sortBtn" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-rose-400 font-medium transition">
+                        발매순 ↑
+                    </button>
+                </div>
+            </div>
+
+            <!-- 검색 결과 없음 안내 -->
+            <div id="noSearchResults" class="hidden py-16 text-center">
+                <p class="text-lg font-bold text-slate-600 dark:text-slate-300 mb-2">검색 결과가 없습니다.</p>
+                <p class="text-sm text-slate-400">다른 앨범명이나 곡 제목으로 검색해 보세요.</p>
+            </div>
+
+            <!-- 앨범 커버 그리드 -->
+            <div id="albumsContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+                <!-- JavaScript로 앨범 카드 렌더링 -->
+            </div>
+        </section>
+
+        <!-- 2. 앨범 상세 및 곡 아코디언 뷰 -->
+        <section id="albumDetailView" class="hidden">
+            <!-- 상단 네비게이션 바 -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <button onclick="goHome()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    앨범 목록으로 돌아가기
+                </button>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="expandAllSongs()" class="px-3 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+                        전체 펼치기
+                    </button>
+                    <button onclick="collapseAllSongs()" class="px-3 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+                        전체 접기
+                    </button>
+                </div>
+            </div>
+
+            <!-- 선택된 앨범 정보 헤더 카드 -->
+            <div id="selectedAlbumHeader" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm mb-6 flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                <!-- JavaScript로 선택 앨범 커버 및 정보 삽입 -->
+            </div>
+
+            <!-- 수록곡 아코디언 리스트 -->
+            <div class="mb-3 flex items-center justify-between px-1">
+                <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">응원법 수록곡 목록 <span class="text-xs font-normal text-slate-500 dark:text-slate-400 ml-1">(곡 제목을 누르면 응원법이 펼쳐집니다)</span></h3>
+                <div class="flex items-center gap-2 text-xs">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+                    <span class="text-slate-500 dark:text-slate-400">응원법 구호</span>
+                </div>
+            </div>
+
+            <div id="tracklistContainer" class="space-y-3">
+                <!-- JavaScript로 곡 아코디언 아이템 렌더링 -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p class="font-semibold text-slate-700 dark:text-slate-300 mb-1">더보이즈 응원법 모음(261214ver.)</p>
+            <p>THE BOYZ Official Fanchant Guide · THE B (더비)</p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * ============================================================================
+         * [앨범 및 응원법 전체 데이터]
+         * 
+         * ★ 나중에 실제 앨범 커버 이미지를 업로드하시는 방법 ★
+         * 각 앨범 객체의 `coverImage: ""` 부분에 이미지 경로 또는 URL을 넣어주시면
+         * 임시 커버 디자인 대신 실제 앨범 커버 이미지가 자동으로 표시됩니다!
+         * 예시: coverImage: "./images/the_first.jpg" 또는 "https://.../cover.jpg"
+         * ============================================================================
+         */
+        const ALBUMS_DATA = [
+            {
+                id: "the-first",
+                title: "THE FIRST",
+                subtitle: "1st Mini Album",
+                releaseDate: "2017.12.06",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-slate-900 via-rose-900 to-slate-800",
+                accentColor: "text-rose-300",
+                tracks: [
+                    {
+                        title: "소년 (Boy)",
+                        lyrics: `(함성)
+(더!보!이!즈!)
+I'm the only one. your boy
+매일 꿈꾸던 (그 순간이 다가왔어 baby)
+널 바라보는 시선들 속에 yeah
+늘 꿈꾸던 넌 나의 손을 잡아 줘
+널 데려갈게 네게 보여 줄게
+magic for you (더!보!이!즈!)
+널 향해 있는 나의 모든 건 (널 바래 왔어 baby)
+나와 너를 막는 건 다 신경 쓰지 마 (신경 쓰지 마 baby)
+조용히 눈을 감고 나를 불러 줘
+Let me 네게 보여 줄게
+Show you my world (yeah)
+(단 하나의 소년들)
+단 한 순간의 꿈이 아닌 걸
+(꿈은 아닐 걸)
+난 이렇게 네 앞에 서 있는 걸
+(더보이즈 소~년)
+Oh 너는 나를 숨쉬게 해
+난 너의 boy boy boy 나를 찾아 줘
+(wanna know wanna know girl)
+너만의 boy boy boy 이 손 놓지 마
+(wanna know wanna know girl)
+내 눈을 보고 말을 해줘
+Tell me what you want (yeah)
+너만을 난 기다려 왔어 (더!보!이!즈!)
+I'm the only one. your boy
+(baby baby baby) 깊이 너에게
+(gonna be gonna be gonna be)
+스며 들어가고 있어
+(함성)
+잡은 손을 절대 놓지 마
+네가 알던 세계는 거짓말
+반복되는 순간도 내게는 새로워
+넌 날 변화시키는 girl baby
+내 눈을 마주보고 있어 줘 (내 눈을 봐 줘 baby)
+한시라도 내게서 넌 벗어나지 마 (벗어나지 마 baby)
+조용히 이제 내 이름을 불러 줘
+Let me 네게 보여 줄게
+Show you my world (yeah)
+(단 하나의 소년들)
+단 한 순간의 꿈이 아닌 걸
+(꿈은 아닐 걸)
+난 이렇게 네 앞에 서 있는걸
+(더보이즈 소~년)
+Oh 너는 나를 숨쉬게 해
+난 너의 boy boy boy 나를 찾아 줘
+(wanna know wanna know girl)
+너만의 boy boy boy 이 손 놓지 마
+(wanna know wanna know girl)
+내 눈을 보고 말을 해 줘
+Tell me what you want (yeah)
+너만을 난 기다려 왔어 (더!보!이!즈!)
+I'm the only one. your boy
+너의 숨이 닿을 때마다
+그 짧은 시간에 (and I know)
+난 존재하는 걸
+내 모든 세상은 너를 향해 돌고 있어
+(함성) (uh uh uh) Girl
+난 너의 boy boy boy 나를 찾아 줘
+(wanna know wanna know girl)
+너만의 boy boy boy 이 손 놓지 마
+(wanna know wanna know girl)
+내 눈을 보고 말을 해줘
+Tell me what you want (yeah)
+너만을 난 기다려 왔어 (더!보!이!즈!)
+I'm the only one. your boy
+난 너의 boy boy boy 나를 찾아 줘
+(wanna know wanna know girl)
+너만의 boy boy boy 이 손 놓지 마
+(wanna know wanna know girl)
+내 눈을 보고 말을 해줘
+Tell me what you want (yeah)
+너만을 난 기다려왔어 (더!보!이!즈!)
+I'm the only one. your boy
+Only one. Only one
+We will never be apart
+(함성) I'm the only one
+your boy`
+                    }
+                ]
+            },
+            {
+                id: "the-start",
+                title: "THE START",
+                subtitle: "2nd Mini Album",
+                releaseDate: "2018.04.03",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-sky-600 via-blue-700 to-indigo-900",
+                accentColor: "text-sky-200",
+                tracks: [
+                    {
+                        title: "Giddy Up",
+                        lyrics: `모두 여기 집중 이제 가 볼까
+즐기면 돼 그 뿐 눈치 보지 마
+긴장은 Down Down Down Down
+날 따라 Burn it up
+Wow Wow Wow Wow
+소리쳐 Turn it up
+지금 느낌 그대로 (더) 달려볼까 하늘로 (보)
+걱정 따윈 버리고 (이) 너를 내게 맡겨줘 (즈)
+이니 미니 마니 모 어려울 것 없는 걸
+설레는 너의 눈빛 그거면 돼널 던져
+We're young and free (young and free)
+겁내지 마
+펼쳐진 이 길을 달려봐
+내 손 잡아 더 꿈꿔봐 함께면 다 좋아
+Make some noise
+Giddy Giddy Up 하늘 끝까지 가볼까
+Go Run (Run) Run (Run) Run (Run) (Come on)
+Giddy Giddy Up 구름 속으로 달려가
+Go Run (Run) Run (Run) Run (Run)
+절대 멈추지 마 힘껏 부딪혀봐
+손에 닿을 것 같아 꿈꿔왔던 이 순간
+준비된 것 같아 새로워진 감각
+온 세상이 빛날 때
+이랴! Giddy Giddy Giddy Up Now
+(더!보!이!즈!)
+발이 닿는 대로 움직여봐
+휘파람을 불어 더 즐겨봐
+고민은 Down Down Down Down
+날 따라 Burn it up
+Wow Wow Wow Wow
+소리쳐 Turn it up
+함께해줘 이대로 (더) 나를 더 꽉 잡아줘 (보)
+뭐든 상상 그 이상 (이) 네게 줄게 날 믿어 (즈)
+We're young and free (young and free)
+더 달려봐
+넘어져도 다시 일어나
+내 손 잡아 더 꿈꿔봐 함께면 다 좋아
+Make some noise
+Giddy Giddy Up 하늘 끝까지 가 볼까
+Go Run (Run) Run (Run) Run (Run) (Come on)
+Giddy Giddy Up 구름 속으로 달려가
+Go Run (Run) Run (Run) Run (Run)
+절대 멈추지 마 힘껏 부딪혀봐
+손에 닿을 것 같아 꿈꿔 왔던 이 순간
+준비된 것 같아 새로워진 감각
+온 세상이 빛날 때
+이랴! Giddy Giddy Giddy Up Now
+(더!보!이!즈!)
+박차고 뛰어 ta ta ta ta ta
+자리 잠깐만 비워놔 pop pop pop
+Track check it Plaque take it
+굳이 말하면 나 Trend make it
+집중하는 게 좋을 걸 전부 쉿
+여태 봐왔던 것들과 다르게
+빠른 속도로 달리지 Baby
+Running to 여기 저기 멀리
+거침없이 다 Giddy Up
+(더!보!이!즈!)
+Giddy Giddy Up 하늘 끝까지 너와 나
+Go Run (Run) Run (Run) Run (Run) (Come on)
+Giddy Giddy Up 뛰는 심장에 맡겨봐
+Go Run (Run) Run (Run) Run (Run)
+절대 멈추지 마 힘껏 부딪혀봐
+모두 내 손 안이야 꿈꿔 왔던 이 순간
+준비된 것 같아 새로워진 감각
+너의 눈이 빛날 때
+이랴! Giddy Giddy Giddy Up Now
+(더!보!이!즈!)`
+                    },
+                    {
+                        title: "TEXT ME BACK",
+                        lyrics: `(00:02 단 하나의 소년들 더보이즈 Text Me Back)
+Oh 난 너만 보면 두근거려 Every single day
+오늘은 내게 대답해줘 Yes or Nope (Yes)
+말해 니가 원하는 걸
+뭐해 지금 빨리 Answer me now
+친구로는 이제 그만
+No 지금 난 sober
+Oh 이제는 your love
+내 고백은 over You're my lover
+보여줘 니 맘
+I just want you
+지금부터 넌 내 Muse
+내 심장에 Now on fuse
+내 맘 읽었다면 Text Me Back
+If you just give it
+기다릴게 나 영원히넌 내게 only one
+I want you to Text Me Back
+Text Me Back
+(함성)
+(단 하나의 소년들 더보이즈 Text Me Back
+단 하나의 소년들 더보이즈 Text Me Back)
+Oh You know 이미 내겐 눈부신 너의 이름이
+널 부르는 것조차 설레게 해도
+절대 눈 감지 않을 거야
+니 입술이 어떤 말을 하던
+니가 날 비추기 전엔
+늘 꺼내지 못해
+그 미뤄둔 고백
+내 하루는 이제 빈틈없이 너로 가득 차
+I just want you
+지금부터 넌 내 Muse
+내 심장에 Now on fuse
+내 맘 읽었다면 Text Me Back
+If you just give it
+기다릴게 나 영원히
+넌 내게 only one
+I want you to Text Me Back
+Text Me Back
+꿈속에서라도 너를
+내 품 안에 꼭 안긴 너를
+한 여름 밤의 꿈처럼
+I know 누가 뭐래도
+내 사랑은 너뿐이야
+break it break it down
+I'm fine
+지금 함께 같이 갈래 어때 ok
+쉽지 않을 걸
+어쩌면 널 잃게 되더라도 괜찮아
+지금부터 넌 내 Muse
+내 심장에 Now on fuse
+내 맘 읽었다면 Text Me Back
+If you just give it
+기다릴게 나 영원히 넌 내게 only one
+I want you to Text Me Back
+(I want you to Text Me Back)
+If you just give it
+지금부터 넌 내 Muse
+내 심장에 Now on fuse
+내 맘 읽었다면 Text Me Back
+If you just give it
+기다릴게 나 영원히 넌 내게 only one
+I want you to Text Me Back
+Text Me Back
+(더!보!이!즈!)`
+                    },
+                    {
+                        title: "Just U",
+                        lyrics: `Just U (더!보!이!즈!) Just U (더!보!이!즈!)
+Everyday 너와 함께 있을래
+Girl 네 생각에 절로 미소가 번져 나도 몰래
+밤에 천장을 바라볼 때면
+난 네 얼굴이 그려져
+눈을 감아도 잠 못 자겠어
+네가 내 마음을 흔들어
+Because of U
+하늘을 보며 미소 짓는 이유
+Cause with U
+하루 종일 난 니가 떠올라
+Love is enough
+Love is enough
+I swear it's just u
+하나뿐인 너를 찾았어
+Please be my girl you know
+너와 이어져 있잖아
+우리 두 손을 잡아볼까
+(Take it to the bridge)
+Just u 자꾸자꾸자꾸
+Just u 두근두근거려 막
+Oh you 꿈속에서만 그려왔던걸
+Love you you you 내 마음은 just U
+믿기지 않아 아름다운 너
+내 볼 꼬집어 다시 확인해
+꿈만 같은 현실에 감사해
+건조했던 내 삶 속에
+너라는 사람의 존재를 알게 돼 감사해
+매일 걷던 길 조차 내겐 의미가 돼
+Just you 그냥 너라서 왠지 사랑 같애
+Because of U
+힘이 들어도 미소 짓는 이유
+Cause with U
+행복한 기분 넌 나에게 truth
+Love is enough
+Love is enough
+듣고 싶어 네 목소리 나의 everything
+Please be my girl you know
+너와 이어져 있잖아
+우리 두 손을 잡아볼까
+(Take it to the bridge)
+Just u 자꾸자꾸자꾸
+Just u 두근두근거려 막
+Oh you 꿈속에서만 그려왔던걸
+Love you you you 내 마음은 just U
+꿈 같은 beautiful girl
+뭘 하든 다 예뻐 마음까지 넌
+모든 건 널 위해 forever never
+혼자는 길 안보여
+Oh 산소 같은 너 없이
+살 수 없어 without you Baby girl (더!보!이!즈!)
+Just u 자꾸자꾸자꾸
+Just u 두근두근거려 막
+Oh you 꿈속에서만 그려왔던걸
+Love you you you 내 마음은 just U
+Just u 자꾸자꾸자꾸
+Just u (Just u Just u)
+두근두근거려 막 (Baby baby baby)
+You 꿈속에서만 그려왔던걸
+내겐 너뿐이야 Just U
+(함성)`
+                    }
+                ]
+            },
+            {
+                id: "keeper",
+                title: "지킬게 (KeePer)",
+                subtitle: "Special Single",
+                releaseDate: "2018.07.12",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-emerald-500 via-teal-600 to-cyan-800",
+                accentColor: "text-emerald-200",
+                tracks: [
+                    {
+                        title: "지킬게 (KeePer)",
+                        lyrics: `(더!보!이!즈! 지!킬!게!)
+널 아프게 하는 것들
+콕콕 찔러 보는 애들
+없게 주윌 빙빙 맴돌면서 널
+지킬게
+투덜투덜 대는 것도
+가끔 토라지는 것도
+마냥 좋은 걸 난 지금 이 자릴
+지킬게 for you
+지금 이 자릴 지킬게
+싱숭생숭해
+머리가 지끈지끈해 oh yeah
+스리슬쩍 네가 눈길만 줘도
+넘치는 도파민
+빈둥빈둥대
+친구들은 비웃 비웃네 oh no
+다른 것들에 나 집중이 안돼
+WOW WOW
+정신 못 차리고 난 fallin'
+나 같다면 너 나와 같다면
+그렇다면 이건 사랑일까요
+아니면 I'm gonna get u r lovin'
+이렇게 이쁜데 어떻게 가만히 있나요
+널 아프게 하는 것들
+콕콕 찔러 보는 애들
+없게 주윌 빙빙 맴돌면서 널
+지킬게
+투덜투덜대는 것도
+가끔 토라지는 것도
+마냥 좋은 걸 난 지금 이 자릴
+지킬게 for you
+지금 이 자릴 지킬게
+Deep in the night
+I just look at the star
+그보다 빛나는 네게 뺏기는 맘
+난 일분일초가 아까운데 넌
+언제 어디에 있던 왜 이케 이뻐
+푹 빠졌어 나도 모르겠어
+널 보고 있음 피하게 되는 시선
+What should I do 부끄러워 죽겠어
+wow wow 오늘도 난 고민고민
+나 같다면 너 나와 같다면
+그렇다면 이건 사랑이겠죠
+아니더라도 I'm gonna get ur lovin'
+이렇게 예쁜데 어떻게 가만히 있나요
+널 아프게 하는 것들
+콕콕 찔러 보는 애들
+없게 주윌 빙빙 맴돌면서 널
+지킬게
+투덜투덜대는 것도
+가끔 토라지는 것도
+마냥 좋은 걸 난 지금 이 자릴
+지킬게 for you
+언제나 소년이고 싶어
+내 맘 그대로 지켜간다면
+너를 내가 지켜줄 수 있을까
+널 아프게 하는 것들
+콕콕 찔러 보는 애들
+없게 주윌 빙빙 맴돌면서 널
+지킬게
+투덜투덜대는 것도
+가끔 토라지는 것도
+마냥 좋은 걸 난 지금 이 자릴
+지킬게 for you
+지금 이 자릴 지킬게`
+                    }
+                ]
+            },
+            {
+                id: "the-sphere",
+                title: "THE SPHERE",
+                subtitle: "1st Single Album",
+                releaseDate: "2018.09.05",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-amber-500 via-orange-600 to-red-800",
+                accentColor: "text-amber-200",
+                tracks: [
+                    {
+                        title: "Right Here",
+                        lyrics: `THE BOYZ you got it right 지금 my time
+Right here appear
+아예 비교도 안 돼 보여줄 테니까
+Alright, get it? got it!
+Come and find me 지금 이 자린
+My zone, The Boyz is Right Here
+피할 수 없어 (No No No No)
+눈이 마주친 순간
+다 알면서 (Know Know Know Know)
+모르는 척하지마
+네 미소가 말을 건다
+다가가 (Na Na Na Na)
+널 알아야겠어 (Because)
+나 이런 적 없었는데
+왜 자꾸 뜸들이는데
+좋은 예감이 드는 게
+짐작하고 있어 나도 알고 있어 Go on
+점점 재밌는 걸 복잡히 생각 말아 girl
+너도 날 알고 싶잖아 babe
+알고 있잖아 (yeah yeah)
+네 자린 어디 (Right Here)
+난 지금 여기 (Right Here Right Here)
+I know baby you want my love (yeah yeah)
+널 보는 눈빛 (Right Here)
+내맘다 들켜 (Right Here)
+이렇게 빠져들어 네게
+Woo na na na na na (that's right)
+Woo na na na na na (you know that)
+Woo woo woo woo woo
+Woo na na na na na
+벗어나지 마 (yeah yeah)
+난 지금 여기 (Right Here)
+넌 알고 있어 (Right Here yeah Right Here)
+움직이지 마 (No No No No)
+이미 내 계획 속에
+들어왔어 (Know Know Know Know)
+이제 너와 나 뿐야
+우릴 감싼 이 긴장감
+놓지 마 (Na Na Na Na)
+어서 내 맘 가져가 (Because)
+지금 내 곁에 있는데
+자꾸 시선이 겹쳐 왜
+본능이 너를 이끌 때
+그래 직감이야 절대 멈추지 마 go hard
+느낌이 오는걸 내 예상관 좀 다른 girl
+역시 날 기대하게 해 babe
+알고 있잖아 (yeah yeah)
+네 자린 어디 (Right Here)
+난 지금 여기 (Right Here Right Here)
+I know baby you want my love (yeah yeah)
+날 보는 눈빛 (Right Here)
+네 맘 다 들켜 (Right Here)
+이렇게 빠져들어 내게
+Woo na na na na na (that's right)
+Woo na na na na na (you know that)
+Woo woo woo woo woo
+Woo na na na na na
+벗어나지 마 (yeah yeah)
+난 지금 여기 (Right Here)
+넌 알고 있어 (Right Here yeah Right Here)
+되돌릴 수 없다는 걸 너도 잘 알잖아
+어서 내게로 Come (더) Come (보) Come (이) Come (즈)
+처음부터 정해진 결말 속에
+너로 완벽해지는 나야
+알고 있잖아 (yeah yeah)
+네 자린 어디 (Right Here)
+다가와 babe (Right Here Right Here)
+어렵게 생각하지 마 (yeah yeah)
+답은 간단해 (Right Here)
+넌 알고 있어 (Right Here)
+조금만 가까이 더 babe
+Woo na na na na na (that's right)
+Woo na na na na na (you know that)
+Woo woo woo woo woo
+Woo na na na na na
+정답이야 (yeah yeah)
+그래 알고 있었어
+결국 넌 여기
+(Right Here yeah Right Here)
+(더!보!이!즈!)`
+                    },
+                    {
+                        title: "L.O.U",
+                        lyrics: `You're my only only one
+You're my only only one
+그래 이 순간 네가 너무 빛난단 말이야
+내 맘 속을 뛰게 하는 게 너란 말이야
+babe 넌 왜 Babe 날 괴롭게 해 yeah
+네 생각이 흘러 다녀 뒤척거리던 그 밤
+나를 괴롭히는 이 초침 소린 더욱 커져만 가지
+네 앞에서 당당히 난 babe
+말할 수 있어 오직 나만이 너의 곁에
+아니 바로 옆에 있고 싶어
+Tell me 나와 같다고
+You're my only only only one (one)
+You're my only only only one (one)
+내 환상을 채워줘 My love
+I'm your boy 네 옆에 난 서 있을게
+심장이 뛰어 너란 존재가 있는 게
+말만 해줘 달려갈 수가 있는 걸
+널 위해서면 난 뭐든 해줄게 오직 널 위해
+Let me lo u lo u lo u
+Let me lo u lo u lo u
+허락만 해 주면 돼 girl
+Let me love Let me love
+Let me lo u lo u lo u
+Let me lo u lo u lo u
+허락만 해 주면 돼 girl
+Baby love baby love
+내 맘을 알까 얼마나 너를 그렸는지
+혹시 넌 지금 내가 마음에 없는 걸까
+아닐 거야 그건 아닐 거야
+나만의 착각이 아니길 바랄 뿐이야
+날 향한 너의 마음 부족
+하지만 그래 괜찮아 난 만족
+나를 사랑해주길 이젠 바라지도 않아
+Love in return 따위는 없잖아
+One way 사랑도 It's ok
+너란 사람을 너무 사랑해 난 Pray
+매일 기도하며 내일을 기다리지
+내일부터 Just let me love u
+You're my only only only one (one)
+You're my only only only one (one)
+내 환상을 채워 줘 My love
+I'm your boy 네 옆에 난 서 있을게
+심장이 뛰어 너란 존재가 있는 게
+말만 해 줘 달려갈 수가 있는 걸
+널 위해서면 난 뭐든 해 줄게 오직 널 위해
+Let me lo u lo u lo u
+Let me lo uloulou
+허락만 해 주면 돼 girl
+Let me love Let me love
+Let me lo u lo u lo u
+Let me lo u lo u lo u
+허락만 해 주면 돼 girl
+Baby love baby love
+You're my only only one
+널 위한 멜로디 나만의 Fantasy
+You're my only only one
+날 채워줄 수 있는 너니까 (더보이즈 L.O.U)
+심장이 뛰어 너란 존재가 있는 게
+말만 해 줘 달려갈 수가 있는 걸
+널 위해서면 난 뭐든 해 줄게 오직 널 위해
+Let me lo u lo u lo u
+Let me lo u lo u lo u
+허락만 해 주면 돼 girl
+Let me love Let me love
+Let me lo u lo u lo u
+Let me lo u lo u lo u
+허락만 해 주면 돼 girl
+Baby love baby love`
+                    }
+                ]
+            },
+            {
+                id: "the-only",
+                title: "THE ONLY",
+                subtitle: "3rd Mini Album",
+                releaseDate: "2018.11.29",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-indigo-900 via-blue-900 to-slate-900",
+                accentColor: "text-blue-300",
+                tracks: [
+                    {
+                        title: "No Air",
+                        lyrics: `(함성)
+어떤 사람이 다가와도
+No I don't care
+어떤 파도가 덮쳐도
+난 니가 있기에
+내 숨을 쉬게 해주는 너를 (너를)
+모든 걸 밝게 해주는 너를 (너를)
+난 믿어 어디 있던
+나에게 태양은 너 하나뿐인 걸
+Day n night (Day n night) 언제나 (언제나)
+내 머리엔 너 하난 걸
+외쳐봐 널 향해 외쳐봐
+내 사랑이 닿을 수 있다면 나
+어떤 것도 난 할 수 있어
+1분1초 니가 그리워
+너와 나 여기가 바로 Heaven
+너와 나 여기가 바로 Heaven
+Oh 멀리 멀리 멀리 떠나고 싶어 (떠나고 싶어)
+손 잡아 높이 높이 높이 날 수 있어
+Babe we'll be together
+춤을 춰 세상 끝에서
+두 발을 맞춰 걸으며 순간을 느껴
+내 눈이 숨이 마음이 너를 원해
+No no breathing
+내 눈이 숨이 마음이 너를 원해
+No no breathing
+내 눈이 숨이 마음이 너를 원해
+(더!보!이!즈! 노!에!어!)
+oh 눈이 부셔 넌 Baby
+시간이 멈췄으면 Tickin'
+너와의 순간이 Beautiful day
+높이 떠올라 꿈을 꾼 것만 같아 oh ye ye
+너를 사랑하는 맘이 너무 넘쳐
+내가 가진 모든 것을 네게 던져
+너와 나 여기가 바로 Heaven
+너와 나 여기가 바로 Heaven
+Oh 멀리 멀리 멀리 떠나고 싶어 (떠나고 싶어)
+손 잡아 높이 높이 높이 날 수 있어
+Babe we'll be together
+춤을 춰 세상 끝에서
+두 발을 맞춰 걸으며 순간을 느껴
+내 눈이 숨이 마음이 너를 원해
+No no breathing
+내 눈이 숨이 마음이 너를 원해
+No no breathing
+내 눈이 숨이 마음이 너를 원해
+No Air No Air No Air No Air
+No Air No Air No Air No Air No Air
+No Air No Air No Air No Air No Air
+No Air No Air
+Yeah I Just wanna talk to you girl
+내 맘은 거짓이 없어 이런 적 없기에
+단 한 번도 느껴본 적이 없는 마음
+나의 하루의 끝에 네 미소를 느끼게
+Oh I just wanna love you babe
+웃어 봐 걱정 없이
+곁에 있으니 널 찾을 필욘 없지
+어둠이 걷힐 듯이 내 꿈이
+영원히 멈추지 않을
+내 맘을 더 비추길 uh
+모두 날 떠난다 해도
+내 편이라고 해줘
+다른 건 필요 없어
+All I want is you you
+It's true true aight
+내 눈이 숨이 마음이 너를 원해
+No no breathing
+내 눈이 숨이 마음이 너를 원해
+No no breathing
+내 눈이 숨이 마음이 너를 원해
+No Air No Air No Air No Air
+No Air No Air No Air No Air No Air
+No Air No Air No Air No Air No Air
+No Air No Air
+내 눈이 숨이 마음이 너를 원해
+(함성)`
+                    }
+                ]
+            },
+            {
+                id: "bloom-bloom",
+                title: "BLOOM BLOOM",
+                subtitle: "2nd Single Album",
+                releaseDate: "2019.04.29",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-pink-400 via-rose-500 to-pink-700",
+                accentColor: "text-pink-100",
+                tracks: [
+                    {
+                        title: "Bloom Bloom",
+                        lyrics: `(함성)
+두 눈 속의 Blue sky 깨어나는 감각
+새롭게 설레여 babe
+찰나 스친 그때 향기마저 두근대
+네 숨이 닿는 곳마다 물들어
+푸른 You you you
+널 볼수록 커지는 설레임
+You you oh you
+완벽해 Love yo
+하나 둘 시작되는 이야기
+따스하게 번진 멜로디
+네가 내 계절이 됐어
+이 순간 모든 게 All mine (All mine bae)
+살며시 웃는 널 따라 흩날린
+나의 세상에 터지는 불꽃놀이
+너에게 다 보여줄게
+(더!보!이!즈!)
+Bloom Bloom Pow
+너와 꽃이 피어나
+물들여 와와 (wow)
+내게로 와 (wow)
+Bloom Bloom Pow
+내 맘속을 찬란히
+비추어 와와 (wow)
+빛으로 와
+눈부시게 피어오른 You (You)
+(You're my bae)
+기다려 온 나의 계절 You (You)
+(You're my bae)
+너로 그린 사랑이란 꿈
+이대로 깨고 싶지 않은 이유
+Bloom Bloom Pow
+너를 만난 그 순간
+터질 듯 와와 (wow)
+설레어와 (wow)
+꿈이 아니길
+Hu-h 맙소사 말도 안 돼
+It's like 붕 떠 있는 풍선 잡고 위로
+슝 올라가서 풍경을
+색칠해보자고 물감은 봄
+You're my blue sky
+너란 바람 분다
+지금 너를 향한 순간
+넌 나를 멋대로 설레게 가슴 뛰게 만들어
+스며들어 네게로
+이 기분 몰라 나조차 놀라
+Oh 너와 나 놓치지 않아
+널 놓치지 않아
+Oh yeah yeah yeah
+눈에 담고 싶은 너야 (You're my girl)
+둘만의 그림자 따라 흩날린
+나의 세상에 터지는 불꽃놀이
+네게도 펼쳐줄게
+(더!보!이!즈!)
+Bloom Bloom Pow
+너와 꽃이 피어나
+물들여 와와 (wow)
+내게로 와 (wow)
+Bloom Bloom Pow
+내 맘속을 찬란히
+비추어 와와 (wow)
+빛으로 와
+(상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈)
+Bloom Bloom Pow
+너를 만난 그 순간
+터질 듯 와와 (wow)
+설레어 와 (wow)
+꿈이 아니길
+어질어질어질 해져 가
+너와 있으면
+아찔아찔아찔 해져 가
+견딜 수 없어
+흐드러지게 핀이 순간 너
+So beautiful yeah
+늘 꿈꿔왔던 너잖아
+점점 더 다가와
+눈을 뗄 수 없도록
+다 닿을듯이
+점점 더 다가와
+내게로 내게로 내게로 내게로 와
+점점 더 다가와
+너만 바라볼수록
+다 닿을 듯이
+점점 더 다가와
+너에게 깊이 빠져가 you
+(더!보!이!즈!)
+Bloom Bloom Pow
+너와 꽃이 피어나
+물들여 와와 (wow)
+내게로 와 (wow)
+Bloom Bloom Pow
+내 맘 속을 찬란히
+비추어 와와 (wow)
+빛으로 와
+눈부시게 피어오른 You (You)
+(You're my bae)
+기다려 온 나의 계절 You (You)
+(You're my bae)
+너로 그린 사랑이란 꿈
+이대로 깨고 싶지 않은 이유
+Bloom Bloom Heart
+너와 있는 이 순간
+사랑이 와와 (wow)
+꿈처럼 와 (wow)
+이대로 우리
+(함성)`
+                    }
+                ]
+            },
+            {
+                id: "dreamlike",
+                title: "DREAMLIKE",
+                subtitle: "4th Mini Album",
+                releaseDate: "2019.08.19",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-violet-500 via-purple-600 to-indigo-800",
+                accentColor: "text-purple-200",
+                tracks: [
+                    {
+                        title: "D.D.D",
+                        lyrics: `(함성)
+Oh yeah (더!보!이!즈! D!D!D!)
+너와 눈을 마주보면
+펼쳐진 Another view (view)
+하늘 높은 줄 모르게 u-u-u- up
+무뎌진 모든 것이
+되살아날 듯한
+눈이 부신 계절 끝의 너와 나
+짙어진 향기로 휘날리고
+계속 깊어져 갈수록 너는 더 아름다워 (Come on)
+모든 게 선명해
+(Take your rhythm Can you do that)
+거침없이 higher higher higher
+(숨이 멎을 것 같아)
+쏟아져 내리는 빛의
+Dance Dance Dance Dance
+멈출 수 없는 모든 게 담긴
+Dance Dance Dance Dance
+이끌리듯 내게 분(분)
+바람 따라 We let's move (move)
+오직 빠져들 뿐일
+Dance Dance Dance Dance Dance
+(Woo) 너의 모든 게
+(Woo) 날 움직여 대
+(더!보!이!즈!)
+Dance Dance Dance Dance Dance
+뻔한 시선을 피해
+탐닉해 이 모든 감정을 넌 yeah
+하나둘 떠오르는 것을 더
+말해 줘 more more more
+내게로 yeah
+Take it slow
+눈을 맞추고 don't stop it
+단계 단계 올라가 stepping
+몰입해 둘이서 매일 uh
+스텝을 밟아 like 리듬 안에 maker
+감춰진 낙원을 열어 두고
+현실감 없는 모든 게 이뤄질 세상으로 (Come on)
+끝없이 펼쳐 내
+(Get your light Can you do that)
+느낀 대로 higher higher higher
+(네게 취한 것 같아)
+쏟아져 내리는 빛의
+Dance Dance Dance Dance
+멈출 수 없는 모든 게 담긴
+Dance Dance Dance Dance
+이끌리듯 내게 분(분)
+바람 따라 We let's move (move)
+오직 빠져들 뿐일
+Dance Dance Dance Dance Dance
+(Woo) 너의 모든 게
+(Woo) 날 움직여 대
+그림 같은 저 수평선 위에
+벅찬 네 눈빛을 띄워 보내
+몰아치는 한계를 뛰어넘어
+이어지는 꿈 속
+Oh Shall We Dance (oh oh oh)
+Oh Shall We Dance (oh oh oh)
+Oh Shall We Dance (oh oh oh)
+Oh Shall We Dance (oh oh oh)
+불꽃처럼 (oh oh oh)
+눈부시게 (oh oh oh)
+타오를 때 (oh oh oh)
+네 모든 맘을 내게 줘
+(상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈
+상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈)
+더없이 완벽한 빛의
+Dance Dance Dance Dance
+뒤섞인 감각 끝까지 지금
+Dance Dance Dance Dance
+짜릿하게 몰려든 (든)
+매 순간에 We let's move (move)
+우린 어떤 말보다
+Dance Dance Dance Dance Dance
+(Woo) 너의 눈빛에
+(Woo) 나를 맡긴 채
+(Woo) 이어 가는 Dance
+절대 멈추지 않을
+Dance Dance Dance Dance Dance`
+                    }
+                ]
+            },
+            {
+                id: "white",
+                title: "화이트 (White)",
+                subtitle: "Special Single",
+                releaseDate: "2019.12.06",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-slate-400 via-sky-500 to-blue-700",
+                accentColor: "text-white",
+                tracks: [
+                    {
+                        title: "화이트 (White)",
+                        lyrics: `(00:20 상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈
+상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈)
+너도 오늘만은 기억하고 있겠지 (있겠지)
+벌써 만난 지도 일년이 됐어 (고마워)
+우리 그때보다 변한 것이 있다면
+좀 더 커져버린 사랑일거야 (사랑해)
+겨울 내내 너를 생각하며 만들던 (만들던)
+빨간 스웨터도 입혀 줄 거야
+항상 포근했던 니 마음과 어울려
+날 생각하면 정말 좋겠어 (좋아해)
+(함성)
+거리에 함께 나온 연인들
+밤새 들려오는 노랫소리들
+모두가 우리들의 만남을
+축복하는 예쁜 선물들 같아
+(더!보!이!즈!)
+저기 하얀 눈이 내려
+저 하늘 모두 내려
+우리 서로 닿은 마음 위로 사랑이 내려
+살짝 네 가슴에 기대 안겨 먼저 말을 할까
+나를 느끼는 너의 모든 걸 사랑해
+Soul city city lights
+Let it snow This starry night
+Let the cold weather bring people closer
+Come in baby let me melt you
+꽁꽁얼은 듯 꼭 잡은 손
+차가운 입김 그 안엔 사랑의 녹는점이
+내맘속에 새하얗게 쌓인 건
+네 예쁜 눈이겠지 You the one
+우리 처음 만난 일 년 전에 오늘도 (오늘도)
+지금처럼 하얀 눈이 내렸지
+추워 코끝까지 빨개진 날 보면서
+넌 놀려대며 웃고 있었어
+(함성)
+가만히 빛을 내는 촛불에
+지금 내 마음을 비춰 보일까
+이렇게 너와 함께 있는 나
+세상 누구보다 행복하다고
+(더!보!이!즈!)
+저기 하얀 눈이 내려
+저 하늘 모두 내려
+우리 서로 닿은 마음 위로 사랑이 내려
+살짝 네 가슴에 기대 안겨 먼저 말을 할까
+나를 느끼는 너의 모든 걸 사랑해
+첫눈보다 너의 두 눈이 좋아
+눈이 오는 날보다 More 비가 더 좋아
+밖에 Christmas 조명들보다 너와 나
+더 빛나 손을 잡고 함께 걸어가고파
+무슨 말이 가장 네게 어울릴까
+하나뿐인 사랑 모든 걸 내게 다 주니까
+진심으로 노래해 이건 널 위한 가사
+곁에 있는 네가 내 전부인 것 같아
+(함성)
+지금 니 바람이 들려
+저 하늘까지 들려
+나도 오늘 밤엔 같은 소원 빌게 될 거야
+많은 시간들이 흘러가도 우리들의 사랑
+지금처럼만 간직해 주길 기도해
+(상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈
+상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈)`
+                    }
+                ]
+            },
+            {
+                id: "reveal",
+                title: "REVEAL",
+                subtitle: "1st Full Album",
+                releaseDate: "2020.02.10",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-zinc-900 via-red-900 to-black",
+                accentColor: "text-red-400",
+                tracks: [
+                    {
+                        title: "REVEAL",
+                        lyrics: `(상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈)
+난 네가 보인다 (다)
+다가가려다 (다)
+또 하나의 태양에 발을 멈춘다 (다)
+노을빛에 번져
+나의 맘을 가려 Babe
+I'm Down I'm Down for your love
+언젠가는 부디 네 앞에 날 Show ya (Show ya)
+네 미소를 가진 그 사람이 부러워 (부러워)
+행복한 널 보니 이미 Game's over lady
+I'm Down I'm Down for your love
+너의 그 사랑이
+쳐다보지 못할 만큼
+더 찬란하도록
+맘을 숨겨둔 Lonely night
+이 숨막히는 어둠 속에 (에)
+나를 가둘게 너를 위해 (해)
+오랜 못 버티지만 (더!보!이!즈!)
+매일 밤 Down for your love
+Down for your love oh
+Down Down Down Down for your love
+I'm Down for your love
+Down for your love oh
+Down Down Down Down for your love
+네 세상 한 켠에 Stay
+너의 밤에 뜨는 해
+I'm Down for your love
+Down for your love My baby
+달빛 아래 숨죽인 나
+넌 눈부시게 아름다워 (다워)
+늘 질투심 속에 난 휩싸여 (싸여)
+환히 비춘 하늘 아래
+지옥 같은 맘은 하데스
+온종일 네 곁을 맴돌다가
+조금 더 깊어진 맘을 따라
+지금 당장 네게로 가
+너만의 세상을 뒤집을까
+새로운 태양이 떠
+You're gonna love it
+난 늘 목말라 Babe
+짙어진 어둠이
+너의 시야를 가려 두고
+그를 못 보도록
+나를 밝히고 싶지만
+너의 꿈들이 이뤄지게 (게)
+그걸 곁에서 바라보게 (게)
+이 거릴 지킬 거야 (더!보!이!즈!)
+매일 밤 Down for your love
+Down for your love oh
+Down Down Down Down for your love
+I'm Down for your love
+Down for your love oh
+Down Down Down Down for your love
+네 세상 한 켠에 Stay
+너의 밤에 뜨는 해
+I'm Down for your love
+Down for your love My baby
+눈 감은 널 비추는 나
+(더!보!이!즈!)
+새벽이 밝아 어렴풋이 (더!보!이!즈!)
+점점 더 Crazy
+Don't make me stop (stop)
+끝이 보여 와 (와)
+네 주위를 쉴 새 없이 돌고 돌아
+언젠가 한번 네 앞에 설 순간
+Time of Dogs and Wolves (함성)
+잠시만 Down for your love
+Down for your love oh
+Down Down Down Down for your love
+I'm Down for your love
+Down for your love oh
+Down Down Down Down for your love
+네 세상 중심에 Stay
+이젠 내가 되려 해
+I'm Down for your love
+Down for your love My baby
+또 다른 날 깨우는 밤
+매일 밤 Down for you
+어둠 속에 나를 가릴 테니
+넌 빛나 I'll wait for you
+네 맘을 비추려다
+내 맘이 비치고 있겠지만
+No more I'm Down for you
+차츰 어둠이 드리울 테니
+내게로 와 I'm there for you
+모든 걸 드러낸 밤
+이젠 내 모습을 똑바로 봐
+(함성)`
+                    }
+                ]
+            },
+            {
+                id: "chase",
+                title: "CHASE",
+                subtitle: "5th Mini Album",
+                releaseDate: "2020.09.21",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-rose-700 via-red-800 to-slate-950",
+                accentColor: "text-rose-200",
+                tracks: [
+                    {
+                        title: "The Stealer",
+                        lyrics: `(함성)
+I'm the Stealer Yah
+심장 가장 깊숙한 곳 가
+That's right
+움켜쥔 순간
+Pull the trigger Yah
+잔인하게 날 쓰러트리고
+넌 또 사라져
+(더!보!이!즈! 더!스!틸!러! 더!보!이!즈! 더!스!틸!러!)
+푸른 새벽 어두운 틈새
+네게 범죄처럼 스며 들어가
+소중한 걸 훔쳐 가려 해
+Got me feeling so right
+Got me feeling so right
+Got me feeling so right
+짙어진 골목의 실루엣
+너를 쫓고 있어
+보일 듯 보이지 않는 널
+눈 깜짝할 사이 넌 내 뒤에
+날카로운 굉음 속에
+연기처럼 사라진 너
+Oh 맘이 조급해져
+Yeah 널 놓치고 싶지 않은데
+이 맘 아는 듯 모르는 듯
+Oh I'm on a fire fire
+I'm the Stealer Yah
+심장 가장 깊숙한 곳 가
+That's right
+움켜쥔 순간
+Pull the trigger Yah
+잔인하게 날 쓰러트리고
+넌 또 사라져
+(더!보!이!즈! 더!스!틸!러! 더!보!이!즈! 더!스!틸!러!)
+두 개의 눈빛 충돌하면
+도로 위를 가득 채운 Spark
+이 도시에 빛을 그려대
+Turn it up tonight
+난 더 달리고파
+Is it an addiction
+너는 쉽지 않은 Mission
+Losin' my mind
+불을 지핀
+이 사건 속의 널 잡으려 해
+Oh Let's go higher baby
+Yeah 우리 둘 뿐이었으면 해
+너에게만 들릴 신호로
+가까이 닿게 닿게
+I'm the Stealer Yah
+심장 가장 깊숙한 곳 가
+That's right
+움켜쥔 순간
+Pull the trigger Yah
+잔인하게 날 쓰러트리고
+넌 또 사라져
+잡은 듯 느낀 순간
+손끝에서 사라져 어느새 저만치 서
+날 보며 웃고 있어 순진한 그 얼굴로
+가리킨 그 곳엔 나의 심장과
+텅빈 내 가슴뿐
+Is it an addiction
+너는 쉽지 않은 Mission
+Losin' my mind
+불을 지핀
+이 사건 속의 널 잡으려 해
+난 숨이 멎을 듯이 Run away
+너를 완벽히 속이고
+깔끔히 Double check
+날 비춘 달빛에 손을 비춰보니
+망가진 내 맘과
+사라진 감각
+I'm the Stealer Yah
+심장 가장 깊숙한 곳 가
+That's right
+마주친 순간
+Pull the trigger Yah
+잔인하게 날 쓰러트리고
+넌 또 사라져
+(더!보!이!즈! 더!스!틸!러! 더!보!이!즈! 더!스!틸!러!)
+(함성)`
+                    }
+                ]
+            },
+            {
+                id: "christmassy",
+                title: "Christmassy!",
+                subtitle: "Special Single",
+                releaseDate: "2020.12.07",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-red-600 via-emerald-700 to-green-900",
+                accentColor: "text-amber-200",
+                tracks: [
+                    {
+                        title: "Christmassy!",
+                        lyrics: `(상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈 크리스마씨)
+너로 가득 채운 This year
+하지만 자꾸 늘어만 가는 Wish list
+오늘 너에게 꼭 전해줄 Message
+걸음을 재촉해 설레 Honestly
+이끌 듯 멈춰선 Mistletoe 밑의
+두근대며 기다린 Trees and Kiss(es)
+Don't hold back
+꿈에도 했던 그 고백
+이젠 알지? 너였던 걸
+Hey babe, Do you Remember? (Remember~)
+3년 전 이맘 때쯤
+첫 만남 그 떨림을
+내겐 Every December (December~)
+매일 너 하나로 끝없이 이어진 Christmas
+울려 퍼진 캐롤도
+거리의 불빛도
+나를 설레게 하지만 Baby tonight
+빨개진 그 두 볼로
+날 바라볼 때면
+It's so Christmassy!
+다 너 때문인걸
+Oh 함께 있는 것 만으로
+It feels like Christmas On & On
+It feels like Christmas On & On
+Christmas On & On
+유난히 예쁘게
+빛으로 물든 거리
+소란스런 사람들
+쏟아지는 함박눈
+그 위로 너와 딱 한 발짝 옆의 내 발자국 Yeah
+꼭 마치 Dejavu
+내게 끝없이 반복되는 Days like you
+특별한 하루였는데
+그 하루가 널 만난 뒤론
+Like everyday babe
+Hey babe Do you Remember? (Remember~)
+서툴고 반짝이던
+첫눈을 맞춘 기억
+내겐 Every December (December~)
+함께 걸어가면 끝없이 이어질 Christmas
+울려 퍼진 캐롤도
+거리의 불빛도
+나를 설레게 하지만 Baby tonight
+빨개진 그 두 볼로
+날 바라볼 때면
+It's so Christmassy
+다 너 때문인걸
+Oh 함께 있는 것 만으로
+It feels like Christmas On & On
+It feels like Christmas On & On
+Oh 널 만난 그 날 이 후로
+It feels like Christmas On & On
+It feels like Christmas On & On
+오늘 너의 기분은 어때?
+나만큼 네 맘도 설레?
+(I'm down)
+이 계절을 이렇게 Always
+몇 번이고 함께해 줄래?
+(I'm down)
+You got me like
+Oh 빠져만 드는 내 맘도
+It feels like Christmas On & On
+It feels like Christmas On & On
+Oh 널 바라보는 지금도
+It feels like Christmas On & On
+It feels like Christmas On & On
+La~
+There are always days like you
+La~
+Always days like you
+Yeah Always days like you
+(함성)`
+                    }
+                ]
+            },
+            {
+                id: "thrill-ing",
+                title: "THRILL-ING",
+                subtitle: "6th Mini Album",
+                releaseDate: "2021.08.09",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-cyan-400 via-blue-500 to-indigo-700",
+                accentColor: "text-yellow-200",
+                tracks: [
+                    {
+                        title: "THRILL RIDE",
+                        lyrics: `T-THRILL RIDE T-THRILL RIDE
+T-THRILL RIDE T-THRILL RIDE
+T-THRILL RIDE T-THRILL RIDE
+T-THRILL RIDE T-THRILL RIDE
+T-THRILL RIDE T-THRILL RIDE
+Just Sit back Go
+느껴 줘 살짝 느껴 줘 (Ya)
+뭔가 눈부신 감각의 (What)
+시간도 Freeze 투명하게 얼때
+한입에 와삭 깨물어 (Woo)
+Let's ride it out Don't hesitate (Hesitate)
+주문을 걸어 “Please holiday" (Now)
+일렁이는 Breath
+순간 너와 나를 덮쳐
+입술이 말라
+숨가삐 (Oh)
+심장의 Drum Kick
+Boom boom boom boom
+Do it again and again
+We T-Thrilling Out (Out)
+오직 둘 만의 Hidden round (round)
+거침없이 펼치는 Night (Night)
+보름달 빛 아래
+Tu tu ru ru Tu tu ru ru
+짜릿해 좀 낯선 Chemistry
+퍼져가는 이 느낌
+We T-Thrilling Out (Out)
+중독된 듯해
+Tu tu ru ru Tu tu ru ru
+T-THRILL RIDE T-THRILL RIDE (How ya feeling)
+T-THRILL RIDE T-THRILL RIDE (Ah)
+T-THRILL RIDE T-THRILL RIDE (Chilling chilling)
+Tu tu ru ru Tu tu ru ru
+이리저리 좀 더 멀리
+우릴 이끌 Crazy
+단 둘이 모험해
+Until the moment
+가장 즉흥적인 감정들만 Choice babe
+상상 끝에 머물던 네 호기심을 따라
+If you wanna yeah
+Let's hype up This vibrate (vibrate)
+롤러코스터보다 더 빠르게 (Oh)
+돌진하는 Feel
+절대 멈출 생각 없어
+점점 더 빨라
+You got me (Nope)
+심장의 Drum Kick
+Boom boom boom boom
+Do it again and again
+We T-Thrilling Out (Out)
+오직 둘만의 Hidden round (round)
+거침없이 펼치는 Night (Night)
+보름달 빛 아래
+Tu tu ru ru Tu tu ru ru
+짜릿해 좀 낯선 Chemistry
+퍼져가는 이 느낌
+We T-Thrilling Out (Out)
+중독된 듯해
+(더!보!이!즈!)
+이미 본 것 같아 난
+We dancing in the moonlight babe yeah
+부딪히며 엉킨 시간 속
+황홀한 이 꿈에 Ride
+What you waiting for?
+(스!릴!라!이!드!)
+Let's get it on Melt chocolate
+녹아가 난 널 닮은 여름에
+넘쳐버린 Chill 흠뻑 너와 나를 적셔
+Baby Catch me Go
+We T-Thrilling Out (Out)
+오직 둘 만의 Play ground (ground)
+거침없이 강렬한 Bright (Bright)
+쏟아져 와 네게
+Tu tu ru ru Tu tu ru ru
+우리 둘만 아는 History
+채워 줄게 가득히
+We T-Thrilling Out (Out)
+말을 잊은 채
+Tu tu ru ru Tu tu ru ru
+T-THRILL RIDE T-THRILL RIDE (How ya feeling)
+T-THRILL RIDE T-THRILL RIDE (Ah)
+T-THRILL RIDE T-THRILL RIDE (Chilling chilling)
+Tu tu ru ru Tu tu ru ru
+짜릿해 확실한 Chemistry
+뚜렷해진 이 느낌
+We T-Thrilling Out (Out)
+멈추지 못해
+(더!보!이!즈!) (함성)`
+                    }
+                ]
+            },
+            {
+                id: "maverick",
+                title: "MAVERICK",
+                subtitle: "3rd Single Album",
+                releaseDate: "2021.11.01",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-neutral-900 via-stone-800 to-red-950",
+                accentColor: "text-red-400",
+                tracks: [
+                    {
+                        title: "MAVERICK",
+                        lyrics: `Maverick Um um
+(더!보!이!즈! 매!버!릭!)
+They call me "Little bad" bad bad
+Nano 단위 Check check check
+숨이 탁 막히기 보단 즐겨 Shoot 'em up
+뭐라건 신경 쓰지 않고 (Swayze)
+Oh 더는 거절해뻔한
+Taste, 어디서 본 Trick,
+Ain't that dope dope dope
+새롭게 눈을 뜨는 걸
+Super villain
+거울 속 마주한
+난 더 멀리 더 멀리 Chasing
+달아나는 걸
+Super bad trouble
+난 오직 On my way
+뻔한 Hero movie 속의
+장면들을 도려 내
+모든 게 나에겐
+Just a game, Ready
+I'm about to play
+Back in the game son
+확실한 Changer
+I'm a, I'm a, I'm a Maverick
+I'm a, I'm a, I'm a Maverick
+Don't be a chaser
+장악해 City of night
+I'm a, I'm a, I'm a Maverick
+I'm a, I'm a Maverick
+시작되는 지금 3, 2, 1
+갇혀 있던 틀을 깨부셔
+That's right,
+Gonna beyond the wall
+Black out 우리만을 비춰
+Yea yea yeah
+다들 똑같으려 애쓸 때
+있는 그대로 존재해
+I'm a, I'm a, I'm a Maverick
+I'm a, I'm a Maverick
+Drippin' drippin' drippin' drippin' drippin' yea
+그냥 가 하던 대로 해
+So familiar ah
+남들 다 하는 대로
+하는 게 답이야
+너나 그래 흔한 Rumdum-dum
+결국 널 놀라게 만들어 Yeah
+어디서 본 길?
+That's so boring
+매번 삐딱할까 난 왜 이리
+다 걸어 난 내게
+All my chips, I don't quit
+알잖아 이미
+Super villain
+거울 속 마주한
+난 더 멀리 더 멀리
+Chasing 달아나는 걸
+Super bad trouble
+난 오직 On my way
+뻔한 Hero movie
+속의 장면들을 도려 내
+모든 게 나에겐
+Just a game, Ready
+I'm about to play
+Back in the game son
+확실한 Changer
+I'm a, I'm a, I'm a Maverick
+I'm a, I'm a, I'm a Maverick
+Don't be a chaser
+장악해 City of night
+I'm a, I'm a, I'm a Maverick
+I'm a, I'm a Maverick
+(더!보!이!즈!)
+오직 내 맘 속의
+나를 마주해
+쉴 새 없이 빨라지는 My step
+그 자세 그대로
+Going my way yea yea
+나만의 Gravity
+그 유일한 느낌이
+거세게 덮쳐 오는 그 순간
+We can get it on
+바뀐 이 Game 속
+확실한 Changer
+I'm a, I'm a, I'm a Maverick
+I'm a, I'm a, I'm a Maverick
+Don't be a chaser
+장악해 City of night
+I'm a, I'm a, I'm a Maverick
+I'm a, I'm a Maverick
+시작되는 지금 3, 2, 1
+갇혀 있던 틀을 깨부셔
+That's right,
+Gonna beyond the wall
+Black out 우리만을 비춰
+Yea yea yeah
+다들 똑같으려 애쓸 때
+있는 그대로 존재해
+I'm a, I'm a, I'm a Maverick
+I'm a, I'm a Maverick
+(더!보!이!즈!) (함성)`
+                    }
+                ]
+            },
+            {
+                id: "be-aware",
+                title: "BE AWARE",
+                subtitle: "7th Mini Album",
+                releaseDate: "2022.08.16",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-fuchsia-700 via-purple-800 to-slate-900",
+                accentColor: "text-fuchsia-200",
+                tracks: [
+                    {
+                        title: "WHISPER",
+                        lyrics: `Sway sway
+Sway sway
+(더!보!이!즈! 위!스!퍼!)
+온 감각들이 열려 난 홀린 듯 Oh yes
+Every flavor yeah
+활짝 피어나는 Dopamine 온통 더 Crazy
+Are you ready for the trou-trou-trouble
+타는 듯한 기분 Thirsty thirsty
+심한 자극처럼 Tasty tasty
+들려와 내 안에서 몰래 풀리는 Puzzle
+What's the Reality What can I do
+(Oh) 몰래 살짝 맛보듯 탐한
+(Oh) 달빛 속의 넌 Ain't no other
+(Oh) 위험한 감정이 쏟아져 내린 Tonight
+혼란을 감추고 경계한 본능 그 사이 (사이)
+갓 무너진 맘은 Go for the wild (wild)
+Don't hesitate it Let's go (go)
+How you gonna handle me
+Oh 짜릿한 이 WHISPER
+(WHISPER WHISPER WHISPER)
+I'm a big problem
+더 속삭여 줘 WHISPER
+(WHISPER WHISPER WHISPER)
+감당해 볼게 난 널 위해
+Stay stay (숨 가삐)
+Play play (Eh eh)
+Sway sway (You got me)
+내 귓가엔 밤새 너의 WHISPER
+(Sway sway)
+Sway sway
+I got goosebumps 조금 더 본능을 건드려 줘
+참지 못 할 만큼 Don't wanna stop
+No 감당 못 할 만큼 망가져 버린대도 (Yes more)
+마주한 적 없던 강한 Serious Love
+부추기듯 도발하는 Barriers No
+It's ma birthday 네 사랑은 창조해 날 구원해
+Ice Ice naughty nice nice you entice-tice
+(Oh) 돌이킬 수 없는 걸 알아
+(Oh) 맛볼수록 더 다디달아
+(Oh) 위험한 감정에더 미쳐 갈 You and I
+더 깊이 갇혔던 본능이 날 덮친 사이 (사이)
+막 펼쳐진 너란 세상은 Wide (wide)
+You're invited Let's go (go)
+How you gonna handle me
+Oh 짜릿한 이 WHISPER
+(WHISPER WHISPER WHISPER)
+I'm a big problem
+더 속삭여 줘 WHISPER
+(WHISPER WHISPER WHISPER)
+감당해 볼게 난 널 위해
+Stay stay (숨 가삐)
+Play play (Eh eh)
+Sway sway (You got me)
+내 귓가엔 밤새 너의 WHISPER
+손을 뻗어 너는 내게로
+전에 없던 나를 깨워
+처음 느낀 해방감이 맘을 덮친
+숨 막히는 Chemistry
+속삭여 줘 더 (흔들어 날 Mess up)
+몇 번이고 더 (We take it Fallin')
+전부 잃어 가도 돼 날 망쳐 놓을 Sound
+Going Boom boom boom boom ya
+(상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈)
+Oh 커져가는 WHISPER
+(WHISPER WHISPER WHISPER)
+I'm a big problem
+Now 폭발하는 WHISPER
+(WHISPER WHISPER WHISPER)
+주저 없이 나를 던질게
+Stay stay (숨 가삐)
+Play play (Eh eh)
+Sway sway (You got me)
+어서 날 더 사로잡아 WHISPER (함성)`
+                    }
+                ]
+            },
+            {
+                id: "be-awake",
+                title: "BE AWAKE",
+                subtitle: "8th Mini Album",
+                releaseDate: "2023.02.20",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-slate-950 via-zinc-900 to-amber-950",
+                accentColor: "text-amber-300",
+                tracks: [
+                    {
+                        title: "ROAR",
+                        lyrics: `(00:07 더!보!이!즈! 로!어!)
+Ye shocking ROAR
+Don't call me like that (like that)
+악이란 걸 누가 정해 (정해)
+욕망을 멈추지도 못한
+영원히 용서받지 못한 존재란
+금지된 것을 꿈꾸네 Woo
+묶인 내 손발은 자유를 갈구했네
+Like animals oh
+Imma get ya (Get ya get ya)
+절망 없는 사랑을 꿈꿔
+거침이 없던 본능 신의 분노를 샀어
+잠재울 수 없는 것
+원해 온 것 It's so raw
+누가 감히 아니라고 해
+모두 다
+내 것 되리라
+타락한 (타락한) 천사라 (천사라)
+불리운 이름과
+낙원을 (낙원을) 등진 채
+이제야 내가 자유로워졌어
+Ta ta ta ra ra ta 내 것 되리라
+Keep it coming like that ROAR
+Ta ta ta ra ra ta 내게 오리라 Yeah
+누구도 몰랐던 거지 오직 나만 가능해
+어르고 달래도 Crazy 포기를 못해
+진실을 뱉은 자 무게를
+다 감당할게
+외로움까지 Yeah
+Woo
+굶주린 목마름까지 들켜 버렸네
+Like animals oh
+Imma get ya (Get ya get ya)
+선택한 길 그것만 믿어
+정해진 건 없어
+너를 갖기 위해선
+Yeah Imma 'bout to live life
+Keeping me by your side now
+거침없이 난 Yah
+갈구할 거야
+원하고 원하고 더
+내 것 되리라
+타락한 (타락한) 천사라 (천사라)
+불리운 이름과
+낙원을 (낙원을) 등진 채
+이제야 내가 자유로워졌어
+Ta ta ta ra ra ta 내 것 되리라
+Keep it coming like that ROAR
+Ta ta ta ra ra ta 내게 오리라
+Shocking ROAR
+(함성)
+본능이라고 말해
+다른 이유는 없는데
+Just wanna feel loved 그것뿐
+그 끝이 어디라 해도 Woo
+Better watch out Imma gonna get
+남들은 갖지 못한 것
+If it's forbidden love
+그 벌로 추락해 버려 미쳐버려도
+No doubt Don't care
+전부 꿈이었다 해도
+뒤돌아볼 이유
+없을 테니까 Oh
+(상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 로어)
+Bring it up Break it up Match the pair
+내 것 되리라
+타락한 (타락한) 천사라 (천사라)
+불리운 이름과
+낙원을 (낙원을) 등진 채
+이제야 내가 자유로워졌어
+Ta ta ta ra ra ta 내 것 되리라
+Keep it coming like that ROAR
+Ta ta ta ra ra ta 내게 오리라
+내게 내게 오리라
+(더!보!이!즈!) (함성)`
+                    },
+                    {
+                        title: "Awake",
+                        lyrics: `(함성)
+I've got a growling thirst inside of me
+A desire to be real
+Lend me your ear
+Falling down
+깨어나는 Dark side
+나의 죄의식 그 이면을 연 너 (Yeah yeah)
+깨 버린 꿈의 Reality
+혼란 속 황홀한 속삭임 (Yeah so sweet)
+견고히 내 안에 쌓아 낸 모든 걸 무너뜨려
+Now 망가져만가(가)
+손짓 단 한 번에 휩쓸린 채 (채)
+So we can never stop (stop)
+허나 갈수록 Awake like this
+Give me that
+본능 속 이름도 몰랐던 욕망을 깨달은 나 (아아악!)
+I'm so thirsty 더 줘 널 원해 널 원해 Where u at
+좀 더 괴롭게 더 날 흔들어 줘
+네게만 무릎 꿇게 길들여 Desire
+You got me feeling raw (feeling raw)
+You got me feeling raw (feeling raw)
+You got me screaming ROAR (screaming ROAR)
+Oh
+Ah this freaking desire This hunger It's real
+Messing with my head
+전율이 살에 돈을 때
+감히 더럽혀진 God of fate
+이제 나의 것은 너의 모든 젊음 처음
+허름하게 젖은 나의 어둠
+절망 속에 결국 거둘 걸음
+설움 이건 썩은 세상 속 뒤섞일 거름
+혀는 거짓되는 것은 벌할 것을
+거슬러 간 법을 면할 수는 없음을 So
+Now shout it out
+Love is so tasty
+ROAR ROAR ROAR
+Break it like this
+(Awake I love this)
+On and on and on and on
+(On and on and on and on)
+Break out Awake
+(Awake I love this)
+On and on and on and on
+(On and on and on and on)
+You can't give up
+벌받고 잃어도이 사랑은 Stopless stopless
+You better shocking me ROAR
+Yeah yeah yeah yeah yeah yeah
+Falling down 감히 널 넘본 나
+희열 속에 눈을 떠
+(더!보!이!즈!) (아아악!)`
+                    }
+                ]
+            },
+            {
+                id: "phantasy-pt1",
+                title: "PHANTASY Pt.1 Christmas In August",
+                subtitle: "2nd Full Album Pt.1",
+                releaseDate: "2023.08.07",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-rose-500 via-pink-500 to-amber-500",
+                accentColor: "text-white",
+                tracks: [
+                    {
+                        title: "LIP GLOSS",
+                        lyrics: `(함성)
+LIP GLOSS LIP GLOSSI want to taste your LIP GLOSS
+Plumping candy You make it pop (더!보! 이!즈!)
+Don't stop (stop)
+멈추지 말아 줘
+지금 이 떨림을
+Drip drop (drop)
+짜릿한 이 느낌 Good
+Can't Stop (stop)
+빠져들어 더
+본능에 맡긴 채
+And deep dive (dive)
+깊이 빠져들어 훅
+한여름의 Christmas
+파도처럼 밀려드는 New romance (romance)
+모래 위의 Crystal 너와 Dancing
+Kiss like you do in french (Mwah) (손뽀뽀 동작)
+You're sticky 특히 Sugary sweet
+녹아 버린 Ice cream Feel the heat
+햇빛 덮인 Vanilla 맛 Wave
+I wanna make it
+Love like a milkshake (함성)
+My heart's going wild
+주체할 수 없어 Into the mood (Into the mood)
+네 Beautiful smile
+난 이대로 Crazy over you
+LIP GLOSS LIP GLOSS
+I want to taste your LIP GLOSS
+Plumping candy You make it pop
+LIP GLOSS LIP GLOSS
+붉은 태양 빛 아래 Gloss
+녹아드는 Cherry lips 그 달콤한 Red
+Cause all I want is you
+Tropical romance flavor
+Say all I want is you
+Watermelon Strawberry Sugar
+All I want is your lips on my lips
+이 꿈만 같은 끌림에
+번져 가는 Taste
+LIP GLOSS
+너의 파도 속에 휩쓸려 Fall in love
+Thrill ride 나를 이리저리 Move
+Don't stop (stop)
+처음 느껴 봐 널 만나 Set me free
+Hurry Dizzy 둘만의 Love beach
+흰 파도처럼 Up You're my milkshake (함성)
+한 걸음 더 가까워진
+환상 같은 View (Into the view)
+헤어날 수 없이 더 깊이
+Diving into you
+LIP GLOSS LIP GLOSS
+I want to taste your LIP GLOSS
+Plumping candy You make it pop
+LIP GLOSS LIP GLOSS
+붉은 태양 빛 아래 Gloss
+녹아 드는 Cherry lips 그 달콤한 Red
+Cause all I want is you
+Tropical romance flavor
+Say all I want is you
+Watermelon Strawberry Sugar
+All I want is your lips on my lips
+이 꿈만 같은 끌림에
+번져 가는 Taste
+LIP GLOSS
+Tasty Wavy Glossy (yeah!)
+Summer got me crazy (yeah!)
+휘몰아치는 그 Love huh
+눈부신 감각이 덮쳐
+헤엄치는 Thrill L-L-Likin' it
+서로에게 더 D-D-Divin' in
+전율 속에 젖어 든 너 나
+LIP GLOSS LIP GLOSS
+닿을 듯 내게로 Close
+Sweetie jelly We make it pop
+LIP GLOSS LIP GLOSS
+두 눈부시게 우린 Gloss
+짙어지는 떨림과 날 향한 Red light
+Cause all I want is you
+Tropical romance flavor
+Say all I want is you
+Watermelon Strawberry Sugar
+All I want is your lips on my lips
+느껴봐 이 Summer vibe
+번져 가는 Taste
+LIP GLOSS
+Cause all I want is you
+Bubblegum Cherry 맛 Glitter
+Say all I want is you
+우리만의 Christmassy summer
+달콤하게 넌 Lips on my lips
+더 완벽해진 Summer time
+선물 같은 Kiss
+LIP GLOSS (함성)`
+                    },
+                    {
+                        title: "Passion Fruit",
+                        lyrics: `(함성)
+Dum di du ah ah ah Dum di du (Passion Fruit)
+Dum di du ah ah ah Dum di du (Ah)
+Dum di du ah ah ah Dum di du (Passion Fruit)
+(패!션!프!루!트!) Dum di du ah ah ah Dum di du
+Gimme like slice of 한입 가득 Passion Fruit
+Umm sugar
+Drop with ice cream 녹아내리듯
+Umm sure I
+감미롭게 더 감겨드는 Woo
+짜릿하게 내게 번져 오는 You
+이끌린 그 맛을 따라 Move
+Umm sugar
+온몸에 낯선 감각의 불꽃놀이
+Oh now you serve that
+퍼져 가는 Symphony
+터질 것만 같은 맘의 Mood
+Oh sugar
+You make me sugar high
+We just keep it on the low
+넌 날 휩쓸어가
+When you're kissing oh
+들이켤수록 Hot like summer
+넌 중독적인 Special flavor
+나도 모르게 손을 뻗어
+Oh my god
+Oh gimme dat Passion Fruit (Passion Fruit)
+Come gimme dat Passion Fruit (Yeah)
+You got me so hasty mood (Passion Fruit)
+You got that
+Oh gimme dat Passion Fruit (Passion Fruit)
+Come gimme dat Passion Fruit (Yeah)
+You got me caught in your groove (Passion Fruit)
+You
+Yeah Passion Fruit
+(함성)
+No one never like you
+Come and get me some
+첫 느낌에 놀라 감각은 날이 서
+Got me ready for the juice (에이)
+I'm ready for the fruits ah (에이)
+어디서도 찾을 수가 없던 너란 Nectar
+What you want (What you wanna do)
+미지의 넌 (잊지 못할 Yeah)
+거침없이 나에게로 Move
+Oh sugar
+You make me sugar high (Oh you're so special)
+We just keep it on the low (Umm yeah yeah)
+확 넘쳐 버린맘
+When you're kissing oh
+들이켤수록 Hot like summer
+넌 중독적인 Special flavor
+나도 모르게 손을 뻗어
+Oh my god
+Oh gimme dat Passion Fruit (Passion Fruit)
+Come gimme dat Passion Fruit (Yeah)
+You got me so hasty mood (Passion Fruit)
+You got that
+Oh gimme dat Passion Fruit (Passion Fruit)
+Come gimme dat Passion Fruit (Yeah)
+You got me caught in your groove (Passion Fruit)
+You
+Yeah Passion Fruit
+Dum di du ah ah ah Dum di du (Passion Fruit)
+Dum di du ah ah ah Dum di du (Ah)
+Dum di du ah ah ah Dum di du (Passion Fruit)
+Dum di du ah ah ah Dum di du
+You woo
+황홀한 느낌 So crazy
+사랑이란 건 So tasty Ay ya ya ya
+You woo
+너를 갈망해 I'm thirsty
+but I can't get enough
+뛰는 심장은 Hot like summer
+타는 갈증 I need some water
+이 순간 나는 모든 걸 걸어
+Oh my god
+Oh my god
+Oh gimme dat Passion Fruit (Passion Fruit)
+Come gimme dat Passion Fruit (Yeah)
+Too much of that sugar juice (Passion Fruit)
+You got that
+Oh gimme dat Passion Fruit (Passion Fruit)
+Come gimme dat Passion Fruit (Yeah)
+You breakin' up all my rules (Passion Fruit)
+You
+Yeah Passion Fruit
+Dum di du ah ah ah Dum di du
+Passion Fruit (함성)`
+                    }
+                ]
+            },
+            {
+                id: "phantasy-pt2",
+                title: "PHANTASY Pt.2 Sixth Sense",
+                subtitle: "2nd Full Album Pt.2",
+                releaseDate: "2023.11.20",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-slate-900 via-red-950 to-zinc-900",
+                accentColor: "text-rose-400",
+                tracks: [
+                    {
+                        title: "WATCH IT",
+                        lyrics: `(상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 와칫)
+WATCH IT
+Umm yeah
+차갑게 (Yeah) 울린 경고 (경고)
+소리 없이 Get down 너에게로 (게로)
+I'll give you 1, 2, 3 숨을 고른 뒤
+You better watch out oh oh (watch out)
+진짜 맘은 감춘 채로 (채로)
+탐색하는 All night under shadow (shadow)
+조금씩 3, 2, 1 For the L.O.V.E
+You'll be in danger oh oh
+터질 듯 가쁜 숨 (Alright)
+위태로운 Mood (All night)
+(But you love it right)
+헤어날 수 없이
+깊은 어둠 속 Low low low
+Baby I want you (you) and hurt you (you)
+I can't go (go) without you (you)
+닿고 싶어 Like that
+미칠 것만 같아
+I need you now
+(함성)
+내게로 밀려오는 Tension
+벗어나려 할수록 더
+거침없이 Too fast
+휘몰아친 Two-faced
+나의 완벽한 Frame, you
+You better
+WATCH IT Careful 어질해
+거부 못 해 My bad 끌어당겨 더
+Slowly switch up Move it fast
+걸렸어 In my trap 이미 늦었어
+Hey oh my god (Baby hear me out)
+벗어나 봐 (It's so critical)
+위험할수록 빠져 더
+You better (와칫더보이즈)
+WATCH IT
+(함성)
+Let me do What I do 망치고 헤집어
+Come into Come in true 난 속삭이지 More
+Party (Party) just started (started)
+아마 해로울수록 더 Want it yeah
+Hi (Hi) Hello (Hello)
+My name is what you want it to
+숨겨 왔던 (왔던) 욕망들을 Whisper
+Baby I want you (you) and hurt you (you)
+I can't go (go) without you (you)
+닿고 싶어 Like that
+미칠 것만 같아
+I need you now
+(함성)
+네게로 밀려오는 Tension
+벗어나려 할수록 더
+거침없이 Too fast
+휘몰아친 Two-faced
+나의 완벽한 Frame
+(더보이즈와칫)
+Yeah you better
+WATCH IT Careful 어질해
+거부 못 해 My bad 끌어당겨 더
+Slowly switch up Move it fast
+걸렸어 In my trap 이미 늦었어
+Hey oh my god (Baby hear me out)
+벗어나 봐 (It's so critical)
+위험할수록 빠져 더
+You better (더보이즈)
+WATCH IT
+(함성)
+Where you go I'll go
+널 끝까지 망쳐
+나도 모르게 벗어 던진 Veil
+I can't handle it yeah
+Baby 점점 빠져들어
+내 뜻대로 멈출 수도 없이 널 원해
+You better
+WATCH IT Careful 어질해
+무너지는 Your pace 숨이 멎어 넌
+Slowly switch up Move it fast
+걸렸어 In my trap 내게 갇혔어
+Hey oh my god (Baby hear me out)
+벗어나 봐 (It's so critical)
+또다시 나를 찾을 걸
+You better (와칫더보이즈)
+WATCH IT`
+                    },
+                    {
+                        title: "Honey",
+                        lyrics: `(00:05 더보이즈 선우 에릭 허니 자기 덥즈 더비)
+Honey Honey Honey
+Workin' for ya like a bee
+Buzzin' for you baby baby
+Tell me what you need
+What you need huh? (김선우)
+You can say with "Please" (Ha ah)
+Honey Honey Honey
+Workin' for ya like a bee (bee)
+Buzzin' buzzin' buzzin' baby
+One hunnit degrees
+What you need huh?
+I can be your lover Let me be
+What you need huh?
+Oh
+Girl I like it when I take you sky high
+Girl I won't be lyin' to you nah
+Never thought the world be spinnin' around
+Someone other than me I like that
+(함성) I like that Baby like that
+All over you to get the juice
+Givin' you all my loving yeah (Right now)
+(함성) Baby right now (Oh woo)
+Lemme light it up, see how you ride it up
+Baby that's what I need all day
+Baby U a gangster Got my hands tied (tied)
+Fallin' for you deeper Girl I can't lie
+So sweet (So sweet) like Honey Honey
+So sweet (So sweet) like Honey Honey
+Tell me who the baddest I know you're a queen (huh)
+Sprinkle in ya sugar Girl you whip the cream
+So sweet (So sweet) like Honey Honey
+So sweet (So sweet) like Honey Honey
+Honey Honey Honey
+Workin' for ya like a bee
+Buzzin' for you baby baby
+Tell me what you need
+What you need huh? (손영재)
+You can say with "Please" (Ha ah)
+(함성) Ya so I suited up in black and yellow stripes
+Playin' hard everyday and every night
+If you wanna hit it take a sting gonna be no regrets
+Cause imma do or die, it takes one to get you down
+Oh
+Girl I like it when I take you sky high
+Girl I won't be lyin' to you nah
+Never thought the world be spinnin' around
+Someone other than me I like that
+(함성) I like that Baby like that
+All over you to get the juice
+Givin' you all my loving yeah (Right now)
+(함성) Baby right now (Oh woo)
+Lemme keep you up See how you keep it up
+Baby that's what I need all day
+Baby U a gangster Got my hands tied (tied) (Baby woo)
+Fallin' for you deeper Girl I can't lie
+So sweet (So sweet) like Honey Honey (Like Honey)
+So sweet (So sweet) like Honey Honey (Oh baby)
+Tell me who the baddest I know you're a queen (huh)
+(Yeah ah ha)
+Sprinkle in ya sugar Girl you whip the cream
+(Sprinkle in the sweets yeah)
+So sweet (So sweet) like Honey Honey
+So sweet (So sweet) like Honey
+Honey Honey Honey
+Workin' for ya like a bee (bee)
+Buzzin' for you baby baby
+Tell me what you need
+What you need huh? (김선우)
+You can say with "Please" (Ha ah)
+Honey Honey Honey
+Workin' for ya like a bee (bee)
+Buzzin' for you baby baby
+Tell me what you need
+What you need huh? (손영재)
+Imma be your king (Ha ah)`
+                    }
+                ]
+            },
+            {
+                id: "phantasy-pt3",
+                title: "PHANTASY Pt.3 Love Letter",
+                subtitle: "2nd Full Album Pt.3",
+                releaseDate: "2024.03.18",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-sky-400 via-blue-600 to-indigo-800",
+                accentColor: "text-sky-100",
+                tracks: [
+                    {
+                        title: "Nectar",
+                        lyrics: `(00:03 상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈)
+작은 온기조차 없게
+식어 버린 My bed
+시간마저 멈춰 버린 하루
+(Feelin' the gloom)
+까마득한 저 어둠 속
+손을 뻗을수록 멀어져 넌
+Blue sky Little stars 모두 다
+빛이 바래만가
+Every night Every day
+공허한 맘을 덮친 Daybreak
+들이켤수록 널 헤매지
+In my heart 퍼져 가
+황홀한 Dreams come true oh
+So sweet like Nectar
+Give it to me Give it to me like that that
+So sweet like Nectar
+Cuz I want it 커져 버린 환상 속에
+너를 향해 달려 난
+I just can't deny you
+눈부신 You are my Nectar
+Run, run, baby where I go?
+점점 너에게로
+I'm addicted I'm addicted to you
+Umm my Nectar
+You got everything I need
+깊이 너를 느끼지
+I'm addicted I'm addicted to you
+Umm my Nectar
+(더보이즈)
+So what? Heart like a pain machine
+네게 날 이끈 Thirsty
+너란 View 속의 Shine breeze
+아스라이 물든 My lips
+Why'd you go Let me know (Beautiful eyes)
+달리는 My feet (그 날의 우린)
+Please how to revive it (잊혀질 수 없이)
+넌 잊지 않길 (아름다워)
+Go baby We don't stop it
+Every time Every where
+당연한 그리움에 Mayday
+더 외칠수록 선명해진
+Fantasize 가득한
+너와 내 Dreams come true oh
+So sweet like Nectar (Come on)
+Give it to me Give it to me like that that
+So sweet like Nectar
+Cuz I want it 커져 버린 환상 속에
+너를 향해 달려 난
+I just can't deny you
+눈부신 You are my Nectar
+(함성) 매일 네 곁에
+가까워져 갈 이 꿈에 Stay with me
+이끌리듯 난 Closer
+네게로 Closer
+What a shine (함성)
+(There's no one like you babe)
+Give it to me Give it to me like that that
+So sweet like Nectar (Oh ah)
+Keep on runnin' 깊이 그려 온 네게 Yeah
+(Takin' all the way)
+멈출 수가 없어 난
+I just can't deny you (You wah babe)
+눈부신 You are my Nectar
+Run, run, baby where I go?
+다시 너에게로
+I'm addicted I'm addicted to you
+Umm my Nectar (My Nectar)
+아득하게 펼쳐진
+영원 속의 You and me
+I'm addicted I'm addicted to you
+Umm my Nectar`
+                    }
+                ]
+            },
+            {
+                id: "trigger",
+                title: "導火線 (TRIGGER)",
+                subtitle: "9th Mini Album",
+                releaseDate: "2024.10.28",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-orange-600 via-red-700 to-zinc-950",
+                accentColor: "text-orange-200",
+                tracks: [
+                    {
+                        title: "TRIGGER (導火線)",
+                        lyrics: `(함성)
+Have to rush (Move)
+날카로운 Cries
+Make it right, right 지금 난 Ready to go
+눈을 뜨는 날 봐 여긴 Nobody knows
+Here a sound like
+(고갤 들어 Babe)
+계속됐던 Discord (Check that)
+Ain't no turnin' back 난 시작해
+Madness 혼돈 한가운데 위로
+달라지는 파동을 느껴 더
+Play the game
+얼마든 Make it harder
+빛바랜 (맘의)
+떨림을 되찾아
+Start again
+나만의 Way
+Go to the wire
+높아진 한결 넘어
+Bring back 원해 난
+We flash
+Get back 열어 난
+We crash
+거침없는 Move (You know)
+We dash
+(잠든 이곳을 뒤덮을 나의 Flash)
+Take it to the flow
+Make it go
+Light the wick, wick
+짙은 어둠 속에
+시작되는 Way (더보이즈)
+Just catch the flame
+또 다른 세상을 비춰 난
+더 높이 타오르게 Yeah
+(Light the, light the wick)
+Break it down 외쳐 Loud
+울려 퍼져 멀리
+(Wick)
+Take a shot 알려 난
+We gon' work it work it
+(Wick)
+또 다른 Sight
+마주해 Now
+태워 날 Burn it down
+널 깨워 Like a TRIGGER
+Light the wick, wick
+(Move)
+Uh 오랜 규칙은 다
+All smack
+You know where I'm from
+틀을 깨
+격변하는 밤
+Earthquake
+감은 눈을 떠 Gotta take a deep breath
+더 자유롭게 Drivin' me (Yah)
+날 비껴가는 Gravity (Yah)
+뜨거워 높아지는 Gauge (Whoo)
+Keep, keep, keep it up yea (Hey)
+Oh what a crazy night
+나의 움직임에
+채워져 갈 모든 빛을 기대해 Tonight
+Bring back 원해 난
+We flash
+Get back 열어 난
+We crash
+빨라지는 Move (You know)
+We dash
+(너를 이끄는 눈부신 나의 Flame)
+Take it to the flow
+Make it go
+Light the wick, wick
+짙은 어둠 속에
+시작되는 Way (더보이즈)
+Just catch the flame
+또 다른 세상을 비춰 난
+더 높이 타오르게 Yeah
+(함성)
+불꽃을 머금은 널
+피워 내 우린 So bright
+이 순간은 끝없이
+We light it up
+(Burn)
+(더보이즈 TRIGGER)
+짙은 어둠 속에
+펼쳐지는 Way
+Just catch the flame
+또 다른 세상을 비춰 난
+새로운 태양을 Chase yeah
+(태양을 Chase yeah)
+(Light the, light the wick)
+Break it down 외쳐 Loud
+울려 퍼져 멀리
+(Wick)
+Take a shot 알려 난
+We gon' work it work it
+(Wick)
+타올라 난
+모든 순간
+시작을 향해가
+날 깨워 Like a TRIGGER`
+                    }
+                ]
+            },
+            {
+                id: "unexpected",
+                title: "Unexpected",
+                subtitle: "3rd Full Album",
+                releaseDate: "2025.03.17",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-blue-700 via-indigo-800 to-slate-950",
+                accentColor: "text-blue-200",
+                tracks: [
+                    {
+                        title: "VVV",
+                        lyrics: `(00:08) 상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈
+Deep Deep 깊깊어진 밤
+I'm feeling 불안한 Bounce
+구원자는 필요 없지 이 밤
+Break me
+Make make me
+부딪혀 부서져도
+흔적을 남겨 이 링 위로
+겁먹기엔 늦네
+불안한 숨 반짝
+깨질 듯한 꿈
+눈물이 링 위에 떨어질 때 (뚝)
+발을 딛는 순간 불이 타오르고
+주먹 쥘 때 스치는 Flashback
+쓰러져도 다시 Up I'm reborn
+내 심장의 두근거림을 난 믿어 (Woo)
+(함성)
+Fragile dreams Fragile hearts
+Break apart but leave your mark
+Though I'm nervous no frown on my face
+손에 땀이 차
+But I'm still cool now
+넘어져도 난 안 식어
+Stay fueled
+별보다 Fly so high
+Brighter than the moonlight
+(Brighter than the moonlight)
+절망과 꿈 사이에
+발걸음해 그 길 위에
+(더보이즈)
+Woo woo woo
+Woo woo woo
+Woo woo woo
+Woo woo woo
+Woo woo woo
+겁 없이 타올라
+Woo woo woo
+Woo woo woo
+Woo woo woo
+Woo woo woo
+Woo woo woo
+You will bring it out bring it out
+Strike 점화 밤을 가져
+Pop Pop flash Make it last
+Step by step 내 길을 달려
+내 상처는 Trophy 내가 만든 Gain
+끝날 때까지 달려 Like a rover
+저 붉은 태양 아래 흐르는 땀
+함께 달려 달려
+눈물이 링 위에 떨어질 때 (뚝)
+발을 딛는 순간 불이 타오르고
+주먹 쥘 때 스치는 Flashback
+쓰러져도 다시 Up I'm reborn
+내 심장의 두근거림을 난 믿어 (Woo)
+(함성)
+Fragile dreams Fragile hearts
+Break apart but leave your mark
+Though I'm nervous no frown on my face
+손에 땀이 차
+But I'm still cool now
+넘어져도 난 안 식어
+Stay fueled
+별보다 Fly so high
+Brighter than the moonlight
+(Brighter than the moonlight)
+절망과 꿈 사이에
+발걸음해 그 길 위에
+(함성)
+Shatter Scatter 깨진 조각 위를 걸어
+내 발에 남은 흉터가 내 길을 열어
+빛을 찾아 뛰는 내 심장 Louder
+멍이 든 날 나 피어난 날
+이 모든 순간 Eternal trial
+넘어져도 빛은 곧 내 편이 돼
+(더보이즈)
+Watch me dash
+Watch me dash
+가시덤불 속에서도 난 계속 걸었네
+Watch me dash
+Watch me dash
+내 아픔을 뚫어 저 하늘을 뚫어
+Watch me dash
+Watch me dash
+가시덤불 속에서도 난 계속 걸었네
+Watch me dash
+Watch me dash
+내 아픔을 뚫어 저 하늘을 뚫어
+별보다 Fly so high
+Brighter than the moonlight
+(Brighter than the moonlight)
+절망과 꿈 사이에
+발걸음해 그 길 위에
+(더보이즈)
+Woo woo woo
+Woo woo woo
+Woo woo woo
+Woo woo woo
+Woo woo woo
+겁 없이 타올라
+Woo woo woo
+Woo woo woo
+Woo woo woo
+Woo woo woo
+Woo woo woo
+You will bring it out bring it out
+별보다 Fly so high
+Brighter than the moonlight
+겁 없이 타올라
+절망과 꿈 사이에
+발걸음해 그 길 위에
+(더보이즈)`
+                    },
+                    {
+                        title: "Rock and Roll",
+                        lyrics: `Rock and Roll
+Rock and Roll
+(상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더.보.이.즈)
+Rock and Roll
+Rock and Roll
+When it comes to you
+I'm a real fan (real fan)
+눈을 떼지 못해 넌 Movie
+처음 그 순간 I'm addicted (addicted)
+그저 멍하니 서 있을 뿐
+Give me love at the moment
+타오르는 이 Sparkle love
+Nothing is impossible
+To get close to you bae
+(함성)
+All I want to say is
+Anything you want is ready
+나와 눈을 맞춰 준다면 (준다면)
+I could make you feel
+I'm the one that would never left
+We could Rock and Roll (Rock and Roll)
+안 멈춰 해가 뜬대도
+Girl I'm Locked and loaded
+널 처음 본 순간부터
+We could Rock and Roll (Rock and Roll)
+너는 나만의 꿈
+Locked in ever long
+둘은 하나가 돼
+Girl you're rocking me
+I can't even sleep (yeah)
+Locked and loaded 말해 뭐든지 (yeah)
+울려 퍼져 Bass
+Call me everything
+좀 더 솔직히 가는 대로
+마음이 (yeah)
+언제든지
+Rolling with me no stones
+If you go stroke
+바로 Hit the drum (oh)
+We don't need to hurry
+움직여 Slow-mo
+재미없는 것들 전부 치우고
+(함성)
+All I want to say is
+Anything you want is ready
+나와 눈을 맞춰 준다면 (준다면)
+I could make you feel
+I'm the one that would never left
+We could Rock and Roll (Rock and Roll)
+안 멈춰 해가 뜬대도
+Girl I'm Locked and loaded
+널 처음 본 순간부터
+We could Rock and Roll (Rock and Roll)
+너는 나만의 꿈
+Locked in ever long
+둘은 하나가 돼
+Starlight baby Let's Rock and Roll
+춤추자 이 밤이 가도록
+Starlight baby Let's Rock and Roll
+아름다운 우리 둘의 멜로디
+Starlight baby Let's Rock and Roll
+Move that 가벼워진 맘으로
+Starlight baby Let's Rock and Roll
+만들어 갈 우리 둘만의 Movie
+We could Rock and Roll (Rock and Roll)
+안 멈춰 해가 뜬대도
+Girl I'm Locked and loaded
+널 처음 본 순간부터
+We could Rock and Roll (Rock and Roll)
+너는 나만의 꿈
+Locked in ever long
+둘은 하나가 돼
+(상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더.보.이.즈)
+Rock and Roll
+Rock and Roll`
+                    }
+                ]
+            },
+            {
+                id: "a-effect",
+                title: "a;effect",
+                subtitle: "10th Mini Album",
+                releaseDate: "2025.07.28",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-teal-500 via-emerald-600 to-slate-900",
+                accentColor: "text-teal-200",
+                tracks: [
+                    {
+                        title: "Stylish",
+                        lyrics: `(00:05 더보이즈 Stylish)
+Stylish (Stylish) Stylish (Stylish)
+Gibberish마저 Stylish
+Stylish (Stylish) Stylish (Stylish)
+쏟아지는 Flashes
+Guap guap guap
+Shot shot shot
+Bubble gum Bubble gum pop
+Stylish Stylish (Drop)
+(Ay) 흘러내려 뭘봐 (Ay)
+대충 걸쳐도 Rock (Ay)
+Drippin' hot sauce from the top (top) top (top) top (top) top (top)
+내키는 대로 불러 (불러)
+한도가 없어 내 Mula (Mula)
+우린 멋대로 굴지 굳이
+지겨워 똑같은 걸음걸이
+어딜 가든 Runway
+뻔한 가십거린 전부 Bye
+Life is so yum yum yum
+씹어 gum gum gum
+즐겨 yum yum yum yum
+Stylish
+Stylish (Stylish) Stylish (Stylish)
+Gibberish마저 Stylish
+Stylish (Stylish) Stylish (Stylish)
+쏟아지는 Flashes
+Guap guap guap
+Shot shot shot
+Bubble gum bubble gum pop
+Stylish Stylish
+(Ay) 흘러넘치는 맛 (Ay)
+터지는 함성 Roar (Ay)
+휘저어 Make you hot (hot) hot (hot) hot (hot) hot (hot)
+내게 왜 정답을 물어 (물어)
+가로막을 거람 비켜 (비켜)
+원하는 대로 가지 마치
+어긋나 버린 Harmony like this
+(함성)
+Masterpieces of the scene
+깨트려 버린 네 Frame
+머뭇거릴 바에는 Raise
+난 두려울 게 없어 Rise up
+심장을 뒤흔든 전율
+네 안에 각인되는 Stylish too much shh
+Umm Stylish
+Stylish (Stylish) Stylish (Stylish)
+Gibberish마저 Stylish
+Stylish (Stylish) Stylish (Stylish)
+쏟아지는 Flashes
+Guap guap guap
+Shot shot shot
+Bubble gum Bubble gum pop
+Stylish Stylish
+(상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈)
+Drop (Hoo)
+Drop (Hoo)
+Drop (Hoo)
+Everybody know me
+멋은 늘 배어 있지
+(상연 제이콥 영훈 현재 주연 케빈 큐!
+선우 에릭 더비 우리 더보이즈)
+Drop (Hoo)
+Drop (Hoo)
+Drop (Hoo)
+Everybody know me
+귓가에 맴도는 Treat
+Drop`
+                    },
+                    {
+                        title: "AURA",
+                        lyrics: `(00:05 더보이즈 AURA)
+Baby you are ten (ten)
+낯선 바람이 불어
+쏟아지는 햇살에
+유일한 쉼터가 돼
+Tell me what is next
+무겁던 공기마저
+하늘빛이 물들어
+I'm way into you
+부서지는 파도 소리에
+눈부신 너와 완벽해
+한 편의 영화 같은 Scene
+피어나는 꽃잎 속에
+설레임만이 가득해
+So addicted
+Girl you got me good
+새하얀 하늘길을 따라
+펼쳐진 너라는 계절 만나
+You got that AURA AURA
+I love that AURA AURA
+기다려왔던
+내게 내게 안겨
+Gimme that AURA AURA
+I love that AURA AURA
+숨이 멎을 것만 같아
+눈 뗄 수 없는 AURA AURA
+I love that AURA AURA
+작은 미소를 타고 와
+Girl you got me good
+요동치는 Heartbeat wave (wave)
+장난스러운 웃음에 (에)
+녹아버린 나인데
+Baby promise you will stay
+더는 바랄 게 없어 (없어)
+지금 이대로 멈춰 (멈춰)
+이 세상이 끝난대도
+널 더 꽉 안아주고만 싶은걸
+꿈에서 봤던 그 순간에
+약속한 듯 널 마주해
+한 편의 영화 같은 Scene
+피어나는 꽃잎 속에
+설레임만이 가득해
+So addicted
+Girl you got me good
+새하얀 하늘길을 따라
+펼쳐진 너라는 계절 만나
+You got that AURA AURA
+I love that AURA AURA
+기다려왔던
+내게 내게 안겨
+Gimme that AURA AURA
+I love that AURA AURA
+숨이 멎을 것만 같아
+눈 뗄 수 없는 AURA AURA
+I love that AURA AURA
+작은 미소를 타고 와
+Girl you got me good
+(함성)
+귓가에 스친 우리 멜로디
+모든 게 Perfect
+If you know then you know better know
+내 안의 떨림 영원히 간직해
+너에게 닿길
+눈을 감아도 선명해져
+새하얀 하늘길을 따라
+펼쳐진 너라는 계절 만나
+You got that AURA AURA
+I love that AURA AURA
+기다려왔던
+내게 내게 안겨
+Gimme that AURA AURA
+I love that AURA AURA
+숨이 멎을 것만 같아
+눈 뗄 수 없는 AURA AURA
+I love that AURA AURA
+작은 미소를 타고 와
+Girl you got me good (ho!)`
+                    }
+                ]
+            },
+            {
+                id: "tiger",
+                title: "Tiger",
+                subtitle: "Special / Unit Release",
+                releaseDate: "2025.08.11",
+                coverImage: "", // 여기에 앨범 커버 이미지 경로를 입력하세요
+                gradient: "from-amber-600 via-orange-700 to-stone-950",
+                accentColor: "text-amber-200",
+                tracks: [
+                    {
+                        title: "Tiger",
+                        lyrics: `(00:05 더보이즈 타이거)
+You know we the king
+내 발자국이 만들어 길
+Stackin' numbers of
+Numbers of
+Numbers of trophies
+가뿐히 해치웠지
+먹잇감 가득해 여긴 정글
+Like a champion
+잘봐 내 Stage
+절대 겁먹은 적 없지 바닥일 때도
+꼭대기에 있듯이 (김선우)
+숨을 죽여
+Eyes on target
+Never missing
+모든 시선을 당겨
+Right now so magnetic (이주연)
+눈 깜빡인 순간
+Swallow you'd better focus on me
+In my jungle
+난 이곳의 King (이재현)
+Move like a Tiger
+(Shh shh shh shh)
+어슬렁대듯 움직여 더
+한순간에 훅 가
+Move like a Tiger
+(Hey hey hey hey)
+I'm the champion one and only
+이 순간처럼 영원한 것
+Bite one two
+난 파고들어 앞뒤로
+If you know my name better
+Run run run
+널 갖고 놀지 Back and front
+You know me BOYZ
+You'd better
+(함성)
+On target 눈에는 섬광
+어둠 속에 Glowing all night
+도망쳐도 When I'm on the race 못 막네
+이미 늦은 걸 알고 모두 줄행랑
+Boy How you feel
+춤췄다 하면 I'm on hit
+발맞춰 봐
+Step to the left to the right (김선우)
+Everybody move on the beat
+숨을 죽여
+Eyes on target
+Never missing
+모든 시선을 당겨
+Right now so magnetic (이재현)
+눈 깜빡인 순간
+Swallow you'd better focus on me
+In my jungle
+난 이곳의 King (이주연)
+Move like a Tiger
+(Shh shh shh shh)
+어슬렁대듯 움직여 더
+한순간에 훅가
+Move like a Tiger
+(Hey hey hey hey)
+I'm the champion one and only
+이 순간처럼 영원한 것
+Bite one two
+난 파고들어 앞뒤로
+If you know my name better
+Run run run
+널 갖고 놀지 Back and front
+You know me BOYZ
+You'd better
+Move like a Tiger
+(이재현 이주연 김선우 타이거)
+(더보이즈)
+Move like a Tiger
+(이재현 이주연 김선우 타이거)
+(더보이즈)
+우린 조금 다른 Level
+달라 차원이 (hey)
+숨겨왔던 Energy
+맘껏 드러내지 (yeah)
+집어삼켜 전부
+그저 본능이 가는 대로
+움직이면 돼
+So you'd better run (함성)
+Turn it up Turn it up
+Let the bass on
+걸어 끝까지 End of the jungle
+꼭대기에서 We're growling
+우린 다 이뤄내
+We're the leaders
+Run it back Run it back
+Keep the bass on
+걸어 끝까지 End of the jungle
+부르는 게 값이니 Watch out
+우린 다 이뤄내
+Move like a Tiger (함성)`
+                    }
+                ]
+            }
+        ];
+
+        // 상태 관리 변수
+        let isAscending = true; // true: 발매순(과거->최신), false: 최신순(최신->과거)
+        let currentSearchQuery = "";
+        let currentAlbumId = null;
+
+        // 페이지 로드 시 초기화
+        window.onload = function () {
+            initTheme();
+            renderAlbumGrid();
+        };
+
+        // 다크모드 초기화
+        function initTheme() {
+            const savedTheme = localStorage.getItem('tbz-theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        }
+
+        // 다크모드 토글
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('tbz-theme', isDark ? 'dark' : 'light');
+        }
+
+        // 정렬 순서 토글
+        function toggleSortOrder() {
+            isAscending = !isAscending;
+            const sortBtn = document.getElementById('sortBtn');
+            sortBtn.textContent = isAscending ? '발매순 ↑' : '최신순 ↓';
+            renderAlbumGrid();
+        }
+
+        // 검색 입력 처리
+        function handleSearch(value) {
+            currentSearchQuery = value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (currentSearchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            // 상세 페이지에 있을 때 검색하면 홈으로 이동하여 필터링 결과 표시
+            if (currentAlbumId !== null && currentSearchQuery.length > 0) {
+                goHome(false);
+            }
+            renderAlbumGrid();
+        }
+
+        // 검색 초기화
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            handleSearch('');
+            input.focus();
+        }
+
+        // 앨범 커버 HTML 생성 (실제 이미지 경로가 있으면 <img>, 없으면 임시 디자인 렌더링)
+        function getCoverHTML(album, isLarge = false) {
+            if (album.coverImage && album.coverImage.trim() !== "") {
+                return `
+                    <img 
+                        src="${album.coverImage}" 
+                        alt="${album.title}" 
+                        class="w-full h-full object-cover"
+                        onerror="this.onerror=null; this.parentElement.innerHTML=getFallbackCoverHTML('${album.id}', ${isLarge});"
+                    >
+                `;
+            }
+            return getFallbackCoverHTML(album.id, isLarge);
+        }
+
+        // 임시 앨범 커버 디자인 HTML 생성
+        function getFallbackCoverHTML(albumId, isLarge = false) {
+            const album = ALBUMS_DATA.find(a => a.id === albumId);
+            if (!album) return '';
+            const titleSize = isLarge ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg';
+            const subSize = isLarge ? 'text-xs' : 'text-[10px] sm:text-xs';
+
+            return `
+                <div class="w-full h-full bg-gradient-to-br ${album.gradient} p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden select-none">
+                    <!-- 배경 장식 원형 패턴 -->
+                    <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10 blur-md"></div>
+                    <div class="absolute -left-6 -bottom-6 w-28 h-28 rounded-full bg-black/20 blur-md"></div>
+                    
+                    <div class="relative z-10 flex items-center justify-between">
+                        <span class="${subSize} font-bold tracking-widest uppercase ${album.accentColor} opacity-90">THE BOYZ</span>
+                        <span class="text-[10px] font-medium text-white/70 bg-black/25 px-2 py-0.5 rounded-full">${album.releaseDate.slice(0, 4)}</span>
+                    </div>
+
+                    <div class="relative z-10 my-auto py-2">
+                        <p class="${subSize} font-medium text-white/75 mb-1">${album.subtitle}</p>
+                        <h4 class="${titleSize} font-black text-white leading-tight tracking-tight break-words drop-shadow-sm">
+                            ${album.title}
+                        </h4>
+                    </div>
+
+                    <div class="relative z-10 flex items-center justify-between border-t border-white/15 pt-2">
+                        <span class="text-[10px] text-white/70 font-medium">${album.releaseDate}</span>
+                        <span class="text-[10px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-md">
+                            ${album.tracks.length}곡
+                        </span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 메인 앨범 그리드 렌더링
+        function renderAlbumGrid() {
+            const container = document.getElementById('albumsContainer');
+            const noResults = document.getElementById('noSearchResults');
+            const countBadge = document.getElementById('albumCountBadge');
+
+            let list = [...ALBUMS_DATA];
+            if (!isAscending) {
+                list.reverse();
+            }
+
+            // 검색 필터링
+            if (currentSearchQuery) {
+                list = list.filter(album => {
+                    const matchAlbum = album.title.toLowerCase().includes(currentSearchQuery) ||
+                                       album.subtitle.toLowerCase().includes(currentSearchQuery);
+                    const matchTrack = album.tracks.some(t => t.title.toLowerCase().includes(currentSearchQuery));
+                    return matchAlbum || matchTrack;
+                });
+            }
+
+            const totalTracks = list.reduce((sum, a) => sum + a.tracks.length, 0);
+            countBadge.textContent = `총 ${list.length}개 앨범 · ${totalTracks}곡`;
+
+            if (list.length === 0) {
+                container.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            container.innerHTML = list.map(album => {
+                // 검색어가 곡 제목과 일치할 경우 해당 곡명 뱃지 표시
+                const matchedTracks = currentSearchQuery
+                    ? album.tracks.filter(t => t.title.toLowerCase().includes(currentSearchQuery)).map(t => t.title)
+                    : [];
+
+                return `
+                    <button 
+                        onclick="openAlbum('${album.id}')" 
+                        class="album-card group text-left bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-rose-400 dark:hover:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500 flex flex-col"
+                    >
+                        <!-- 정사각형 앨범 커버 영역 -->
+                        <div class="w-full aspect-square relative overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            ${getCoverHTML(album, false)}
+                            <!-- 호버 시 오버레이 -->
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                                <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 text-slate-900 text-xs font-extrabold px-3 py-1.5 rounded-full shadow-md">
+                                    응원법 보기 →
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 하단 앨범 정보 영역 -->
+                        <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between w-full">
+                            <div>
+                                <p class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 mb-0.5">${album.subtitle}</p>
+                                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition line-clamp-1">
+                                    ${album.title}
+                                </h3>
+                            </div>
+
+                            <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-1">
+                                <span class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                                    ${album.tracks.map(t => t.title).join(', ')}
+                                </span>
+                            </div>
+
+                            ${matchedTracks.length > 0 ? `
+                                <div class="mt-2 flex flex-wrap gap-1">
+                                    ${matchedTracks.map(mt => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300">검색됨: ${mt}</span>`).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 특정 앨범 페이지 열기
+        function openAlbum(albumId) {
+            const album = ALBUMS_DATA.find(a => a.id === albumId);
+            if (!album) return;
+
+            currentAlbumId = albumId;
+
+            // 뷰 전환
+            document.getElementById('albumGridView').classList.add('hidden');
+            document.getElementById('albumDetailView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // 선택된 앨범 헤더 정보 렌더링
+            const headerContainer = document.getElementById('selectedAlbumHeader');
+            headerContainer.innerHTML = `
+                <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden shadow-md flex-shrink-0 border border-slate-200 dark:border-slate-700">
+                    ${getCoverHTML(album, true)}
+                </div>
+                <div class="flex-1 text-center sm:text-left flex flex-col justify-center">
+                    <div class="inline-flex items-center justify-center sm:justify-start gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300">
+                            ${album.subtitle}
+                        </span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                            발매일: ${album.releaseDate}
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight mb-2">
+                        ${album.title}
+                    </h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">
+                        응원법 수록곡 <strong class="text-rose-600 dark:text-rose-400">${album.tracks.length}곡</strong>이 포함되어 있습니다.
+                    </p>
+                    <div class="flex flex-wrap justify-center sm:justify-start gap-1.5">
+                        ${album.tracks.map((t, idx) => `
+                            <button onclick="openAndScrollToTrack(${idx})" class="text-xs font-semibold px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-slate-700 dark:text-slate-200 hover:text-rose-700 dark:hover:text-rose-300 transition">
+                                #${idx + 1} ${t.title}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            // 수록곡 아코디언 리스트 렌더링
+            const tracklistContainer = document.getElementById('tracklistContainer');
+            tracklistContainer.innerHTML = album.tracks.map((track, idx) => {
+                // 수록곡이 1곡뿐인 앨범은 처음부터 펼쳐두어 사용자 편의성 극대화 (원하면 다시 눌러 접기 가능)
+                const isInitiallyOpen = album.tracks.length === 1 || 
+                    (currentSearchQuery && track.title.toLowerCase().includes(currentSearchQuery));
+
+                return `
+                    <div id="track-item-${idx}" class="accordion-item ${isInitiallyOpen ? 'open' : ''} bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+                        <!-- 곡 제목 버튼 (클릭 시 접기/펼치기) -->
+                        <button 
+                            type="button"
+                            onclick="toggleTrackAccordion(${idx})" 
+                            aria-expanded="${isInitiallyOpen}"
+                            class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition focus:outline-none"
+                        >
+                            <div class="flex items-center gap-3 sm:gap-4">
+                                <span class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-extrabold text-sm flex items-center justify-center flex-shrink-0">
+                                    ${idx + 1}
+                                </span>
+                                <div>
+                                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                                        ${track.title}
+                                    </h4>
+                                    <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
+                                        제목을 눌러 응원법 펼치기 / 접기
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="accordion-icon w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 transition-transform duration-300 ${isInitiallyOpen ? 'rotate-180 bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400' : ''}">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </button>
+
+                        <!-- 펼쳐지는 응원법 가사 영역 -->
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <div class="px-5 pb-6 pt-2 sm:px-8 sm:pb-8 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-950/40">
+                                    <!-- 상단 미니 툴바 (가사 복사 등) -->
+                                    <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-200/60 dark:border-slate-800">
+                                        <span class="text-xs font-bold text-slate-400 dark:text-slate-500">OFFICIAL FANCHANT LYRICS</span>
+                                        <button 
+                                            onclick="copyLyrics('${album.id}', ${idx}, this)" 
+                                            class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-rose-400 transition"
+                                        >
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                            <span>응원법 복사</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- 응원법 본문 (괄호 구호 자동 하이라이트 적용) -->
+                                    <div class="text-sm sm:text-base leading-relaxed sm:leading-loose text-slate-800 dark:text-slate-200 whitespace-pre-line font-medium tracking-normal">
+                                        ${formatFanchantLyrics(track.lyrics)}
+                                    </div>
+
+                                    <!-- 하단 접기 버튼 -->
+                                    <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-800 flex justify-center">
+                                        <button 
+                                            onclick="toggleTrackAccordion(${idx})" 
+                                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition"
+                                        >
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+                                            응원법 접기
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 괄호 안의 응원법 구호를 자동으로 강조 스타일링하는 함수
+        function formatFanchantLyrics(rawText) {
+            // HTML 이스케이프 처리
+            const escaped = rawText
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+
+            // 괄호 (...) 내부 텍스트 강조 처리
+            return escaped.replace(/\(([^)]+)\)/g, (match, inner) => {
+                if (inner.includes('함성') || inner.includes('아아악')) {
+                    return `<span class="chant-shout">(${inner})</span>`;
+                }
+                return `<span class="chant-cue">(${inner})</span>`;
+            });
+        }
+
+        // 곡 아코디언 토글 (열기/닫기)
+        function toggleTrackAccordion(idx) {
+            const item = document.getElementById(`track-item-${idx}`);
+            if (!item) return;
+
+            const isOpen = item.classList.toggle('open');
+            const btn = item.querySelector('button[aria-expanded]');
+            const icon = item.querySelector('.accordion-icon');
+
+            if (btn) btn.setAttribute('aria-expanded', isOpen);
+            if (icon) {
+                if (isOpen) {
+                    icon.classList.add('rotate-180', 'bg-rose-100', 'dark:bg-rose-900/40', 'text-rose-600', 'dark:text-rose-400');
+                } else {
+                    icon.classList.remove('rotate-180', 'bg-rose-100', 'dark:bg-rose-900/40', 'text-rose-600', 'dark:text-rose-400');
+                }
+            }
+        }
+
+        // 상단 칩 클릭 시 해당 곡 펼치고 스크롤 이동
+        function openAndScrollToTrack(idx) {
+            const item = document.getElementById(`track-item-${idx}`);
+            if (!item) return;
+            if (!item.classList.contains('open')) {
+                toggleTrackAccordion(idx);
+            }
+            item.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // 현재 앨범 내 전체 곡 펼치기
+        function expandAllSongs() {
+            document.querySelectorAll('#tracklistContainer .accordion-item').forEach((item, idx) => {
+                if (!item.classList.contains('open')) {
+                    toggleTrackAccordion(idx);
+                }
+            });
+        }
+
+        // 현재 앨범 내 전체 곡 접기
+        function collapseAllSongs() {
+            document.querySelectorAll('#tracklistContainer .accordion-item').forEach((item, idx) => {
+                if (item.classList.contains('open')) {
+                    toggleTrackAccordion(idx);
+                }
+            });
+        }
+
+        // 앨범 목록(홈 화면)으로 돌아가기
+        function goHome(shouldScroll = true) {
+            currentAlbumId = null;
+            document.getElementById('albumDetailView').classList.add('hidden');
+            document.getElementById('albumGridView').classList.remove('hidden');
+            if (shouldScroll) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // 응원법 텍스트 클립보드 복사
+        function copyLyrics(albumId, trackIdx, btnElement) {
+            const album = ALBUMS_DATA.find(a => a.id === albumId);
+            if (!album || !album.tracks[trackIdx]) return;
+
+            const track = album.tracks[trackIdx];
+            const textToCopy = `[더보이즈 - ${track.title} 응원법]\n\n${track.lyrics}`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                const span = btnElement.querySelector('span');
+                const originalText = span.textContent;
+                span.textContent = '복사 완료!';
+                btnElement.classList.add('border-emerald-500', 'text-emerald-600', 'dark:text-emerald-400');
+                setTimeout(() => {
+                    span.textContent = originalText;
+                    btnElement.classList.remove('border-emerald-500', 'text-emerald-600', 'dark:text-emerald-400');
+                }, 1800);
+            } catch (err) {
+                console.error('복사 실패:', err);
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+    </script>
+</body>
+</html>
